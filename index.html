@@ -4,15 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E0E0E0">
-<meta name="description" content="Bobby Wang — Software QA & AI Developer. 做工具，也做故事。">
-<title>Bobby Wang | Portfolio</title>
+<meta name="description" content="Bobby Wang — 软件测试与 AI 开发者。做工具，也做故事。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bobby Wang | 作品集">
+<meta property="og:description" content="软件测试与 AI 开发者，30 部原创互动叙事与微恐解谜网页游戏创作者。做工具，也做故事。">
+<meta property="og:image" content="https://miyeji.cn/uploads/covers/thumbs/1798527872754-83dc1a3095261734-480.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bobby Wang | 作品集">
+<meta name="twitter:description" content="软件测试与 AI 开发者。做工具，也做故事。">
+<title>Bobby Wang | 作品集</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FACC15'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23000' stroke-width='6'/%3E%3Ctext x='32' y='45' font-family='Courier New,monospace' font-size='38' font-weight='900' fill='%23000' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<script>try{if(localStorage.getItem("bobby-site-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
 <style>
 :root{
-  --bg:#E0E0E0;--paper:#fff;--ink:#000;
-  --green:#4ADE80;--purple:#A78BFA;--yellow:#FACC15;
+  --bg:#E0E0E0;--paper:#fff;--ink:#000;--muted:#404040;--line:#000;--shadow:#000;
+  --chip-bg:#F3F4F6;--chip-plays:#FEF9C3;--chip-score:#DCFCE7;--chip-pc:#EDE9FE;
+  --series-bg:#F5F3FF;--desc:#2A2A2A;--input-focus:#FFFDF0;
+  --green:#4ADE80;--purple:#A78BFA;--yellow:#FACC15;--red:#F87171;
   --bw:4px;--sh:6px;
-  --font:"Courier New",Courier,ui-monospace,monospace;
+  --font-mono:"Cascadia Mono","JetBrains Mono","SFMono-Regular",Consolas,"Courier New",ui-monospace,monospace;
+  --font:"Cascadia Mono","SFMono-Regular",Consolas,"PingFang SC","Hiragino Sans GB","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#111317;--paper:#1B1F26;--ink:#F3F4F6;--muted:#A1A1AA;--line:#E5E7EB;--shadow:#000;
+  --chip-bg:#272D37;--chip-plays:#423612;--chip-score:#143824;--chip-pc:#2E224A;
+  --series-bg:#251E38;--desc:#D1D5DB;--input-focus:#232833;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -20,59 +36,75 @@ body{
   margin:0;padding:18px;min-height:100vh;min-height:100svh;
   display:grid;grid-template-rows:auto 1fr auto;gap:18px;
   background:var(--bg);color:var(--ink);
-  font-family:var(--font);font-weight:700;-webkit-font-smoothing:none;
+  font-family:var(--font);font-weight:700;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
 }
+body.modal-open{overflow:hidden}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit}
+button,input{font:inherit;color:inherit}
 img,svg{display:block;max-width:100%}
 h1,h2,h3,p{margin:0}
 ul{margin:0;padding:0;list-style:none}
 :focus-visible{outline:3px solid var(--purple);outline-offset:3px}
 .wrap{width:min(980px,100%);margin-inline:auto}
-.skip{position:absolute;top:8px;left:8px;z-index:20;padding:8px 14px;background:#000;color:#fff;transform:translateY(-160%)}
+.skip{position:absolute;top:8px;left:8px;z-index:80;padding:8px 14px;background:#000;color:#fff;transform:translateY(-160%)}
 .skip:focus{transform:none}
 
-/* ===== NAV ===== */
-.header{position:relative;z-index:6}
+/* ===== NAV (STICKY) ===== */
+.header{position:sticky;top:12px;z-index:40;pointer-events:none}
+.header .wrap{display:flex;justify-content:center}
 .nav{
-  display:flex;align-items:stretch;width:max-content;max-width:100%;margin-inline:auto;
-  background:var(--paper);border:var(--bw) solid var(--ink);box-shadow:var(--sh) var(--sh) 0 var(--ink);
+  pointer-events:auto;
+  display:flex;align-items:stretch;width:max-content;max-width:100%;
+  background:var(--paper);border:var(--bw) solid var(--line);box-shadow:var(--sh) var(--sh) 0 var(--shadow);
 }
-.nav a:not(.brand){
-  display:grid;place-items:center;padding:13px 21px;font-size:13px;font-weight:900;
-  letter-spacing:.06em;text-transform:uppercase;border-right:var(--bw) solid var(--ink);
+.nav a{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:12px 20px;font-size:13px;font-weight:900;
+  letter-spacing:.05em;text-transform:uppercase;border-right:var(--bw) solid var(--line);
   transition:background .16s,color .16s;
 }
-.nav a:not(.brand):hover{background:var(--green)}
-.nav a.active{background:var(--ink);color:#fff}
-.nav a.active:hover{background:var(--ink)}
-.brand{
-  display:grid;place-items:center;width:58px;flex:none;background:var(--yellow);
-  border-right:var(--bw) solid var(--ink);font-size:24px;font-weight:900;
+.nav a:hover{background:var(--green);color:#000}
+.nav a.active{background:var(--line);color:var(--paper)}
+.nav a.active:hover{background:var(--line);color:var(--paper)}
+.nav-count{
+  display:inline-grid;place-items:center;min-width:22px;height:18px;padding:0 5px;
+  font-family:var(--font-mono);font-size:11px;font-weight:900;line-height:1;
+  background:var(--yellow);color:#000;border:2px solid #000;
 }
-.brand:hover{background:var(--purple)}
+.nav a.active .nav-count{background:var(--green);color:#000;border-color:#000}
 .locale{position:relative;display:grid}
 .lang-btn{
-  display:flex;align-items:center;gap:7px;padding:0 15px;cursor:pointer;background:#fff;
-  border:0;border-left:var(--bw) solid var(--ink);font-size:12px;font-weight:900;text-transform:uppercase;
+  display:flex;align-items:center;gap:7px;padding:0 15px;cursor:pointer;background:var(--paper);color:var(--ink);
+  border:0;border-right:var(--bw) solid var(--line);font-size:12px;font-weight:900;text-transform:uppercase;
 }
-.lang-btn:hover{background:var(--purple)}
+.lang-btn:hover{background:var(--purple);color:#000}
 .lang-btn svg{width:15px;height:15px}
 .lang-btn .chev{width:11px;height:11px;transition:transform .2s}
 .lang-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.theme-btn{
+  display:grid;place-items:center;width:46px;padding:0;cursor:pointer;
+  background:var(--paper);color:var(--ink);border:0;transition:background .16s,color .16s;
+}
+.theme-btn:hover{background:var(--yellow);color:#000}
+.theme-btn svg{width:16px;height:16px}
+.theme-btn .ic-sun{display:none}
+[data-theme="dark"] .theme-btn .ic-moon{display:none}
+[data-theme="dark"] .theme-btn .ic-sun{display:block;color:var(--yellow)}
+[data-theme="dark"] .theme-btn:hover .ic-sun{color:#000}
 .locale-panel{
-  position:absolute;top:calc(100% + 10px);right:0;z-index:9;width:160px;display:none;
-  background:#fff;border:var(--bw) solid #000;box-shadow:var(--sh) var(--sh) 0 #000;
+  position:absolute;top:calc(100% + 10px);right:0;z-index:50;width:164px;display:none;
+  background:var(--paper);border:var(--bw) solid var(--line);box-shadow:var(--sh) var(--sh) 0 var(--shadow);
 }
 .locale-panel.open{display:block;animation:pop .16s steps(3) both}
 @keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .locale-panel button{
   width:100%;min-height:40px;display:flex;align-items:center;justify-content:space-between;
-  padding:0 12px;border:0;border-bottom:2px solid #000;background:#fff;cursor:pointer;font-size:12px;font-weight:900;
+  padding:0 12px;border:0;border-bottom:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;font-size:12px;font-weight:900;
 }
 .locale-panel button:last-child{border-bottom:0}
-.locale-panel button:hover{background:var(--yellow)}
-.locale-panel button[aria-pressed="true"]{background:var(--green)}
+.locale-panel button:hover{background:var(--yellow);color:#000}
+.locale-panel button[aria-pressed="true"]{background:var(--green);color:#000}
 .locale-panel button svg{width:14px;height:14px;visibility:hidden}
 .locale-panel button[aria-pressed="true"] svg{visibility:visible}
 
@@ -80,94 +112,284 @@ ul{margin:0;padding:0;list-style:none}
 .view{display:none;grid-area:2/1;min-width:0}
 .view.active{display:grid;animation:in .22s steps(4) both}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.card{background:var(--paper);border:var(--bw) solid var(--ink);box-shadow:var(--sh) var(--sh) 0 var(--ink);padding:24px;transition:transform .18s,box-shadow .18s}
-.card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
-.tag{display:inline-block;background:#000;color:#fff;padding:4px 10px;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.card{background:var(--paper);border:var(--bw) solid var(--line);box-shadow:var(--sh) var(--sh) 0 var(--shadow);padding:24px;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--shadow)}
+.tag{
+  display:inline-flex;align-items:center;gap:4px;
+  background:#000;color:#fff;padding:3px 8px;border:2px solid #000;
+  font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;line-height:1.15;white-space:nowrap;
+}
+.tag.t-new{background:var(--green);color:#000}
+.tag.t-hot{background:var(--yellow);color:#000}
+.tag.t-scary{background:var(--red);color:#000}
 .btn{
-  position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:12px 18px;border:3px solid #000;background:#fff;color:#000;
+  position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:11px 18px;border:3px solid var(--line);background:var(--paper);color:var(--ink);
   font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;overflow:hidden;cursor:pointer;
-  transition:transform .1s;
+  transition:transform .1s,box-shadow .12s,color .12s;
 }
 .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--green);transform:translateX(-100%);transition:transform .2s}
+.btn:hover{color:#000}
 .btn:hover::before{transform:none}
 .btn:active{transform:scale(.96)}
+.btn.primary{background:var(--yellow);color:#000;border-color:#000}
+.btn.dark{background:#000;color:#fff;border-color:#000}
+.btn.dark::before{background:var(--yellow)}
+.btn.dark:hover{color:#000}
 .btn.alt::before{background:var(--purple)}
 .btn svg{width:15px;height:15px;flex:none}
-.arrow{width:34px;height:34px;flex:none;display:grid;place-items:center;border:3px solid #000;background:var(--green)}
-.arrow svg{width:15px;height:15px}
 
 /* ===== HOME / BENTO ===== */
 .home{place-items:center}
 .bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;width:100%;max-width:960px;align-content:center}
 .profile{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:0;min-height:430px}
 .avatar-wrap{position:relative;width:128px;height:128px;margin-bottom:18px}
-.avatar{width:128px;height:128px;border:var(--bw) solid #000;border-radius:50%;object-fit:cover;background:#ddd}
-.avatar-fallback{display:none;place-items:center;width:128px;height:128px;border:var(--bw) solid #000;border-radius:50%;background:var(--purple);font-size:52px;font-weight:900}
-.name{font-size:clamp(30px,4.6vw,48px);font-weight:900;letter-spacing:-.06em;text-transform:uppercase;line-height:1.05}
-.role{background:#000;color:#fff;padding:5px 12px;font-size:13px;font-weight:900;letter-spacing:.06em;transform:rotate(-2deg);margin-top:12px;display:inline-block}
-.quote{min-height:3.4em;max-width:92%;margin:22px 0 26px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;font-style:italic;line-height:1.55}
-.cursor{color:#7C3AED;font-style:normal}
-.buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.clock-card{background:var(--yellow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
-.clock-time{font-size:clamp(38px,5.5vw,58px);font-weight:900;letter-spacing:-.06em;line-height:1;font-variant-numeric:tabular-nums}
-.clock-date{border-top:3px solid #000;padding-top:8px;width:100%;font-size:12px;font-weight:900;letter-spacing:.08em;text-align:center}
-.skills-card .card-title{font-size:15px;font-weight:900;text-transform:uppercase;border-bottom:3px solid #000;padding-bottom:9px;margin-bottom:14px;letter-spacing:.04em}
+.avatar{width:128px;height:128px;border:var(--bw) solid var(--line);border-radius:50%;object-fit:cover;background:#ddd}
+.avatar-fallback{display:none;place-items:center;width:128px;height:128px;border:var(--bw) solid var(--line);border-radius:50%;background:var(--purple);color:#000;font-family:var(--font-mono);font-size:52px;font-weight:900}
+.name{font-family:var(--font-mono);font-size:clamp(30px,4.6vw,48px);font-weight:900;letter-spacing:-.05em;text-transform:uppercase;line-height:1.05}
+.role{background:var(--line);color:var(--paper);padding:5px 14px;font-size:13px;font-weight:900;letter-spacing:.06em;transform:rotate(-2deg);margin-top:12px;display:inline-block}
+.quote{
+  min-height:3.4em;max-width:90%;margin:22px 0 24px;
+  display:grid;place-items:center;text-align:center;
+  font-size:15px;font-weight:800;line-height:1.65;color:var(--ink);
+}
+.quote-inner{display:inline}
+.quote-mark{font-family:var(--font-mono);font-weight:900;color:var(--muted)}
+.cursor{color:var(--purple);font-family:var(--font-mono);font-weight:900;margin-left:1px}
+.buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+.clock-card{background:var(--yellow);color:#000;border-color:var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.clock-time{font-family:var(--font-mono);font-size:clamp(38px,5.2vw,56px);font-weight:900;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.clock-date{border-top:3px solid #000;padding-top:8px;width:100%;font-size:12px;font-weight:900;letter-spacing:.06em;text-align:center}
+.clock-stat{
+  margin-top:2px;display:inline-flex;align-items:center;gap:6px;
+  padding:5px 10px;background:#000;color:#fff;border:2px solid #000;
+  font-size:11px;font-weight:900;letter-spacing:.04em;transition:background .15s,color .15s,transform .15s;
+}
+.clock-stat:hover{background:var(--green);color:#000;transform:translate(-2px,-2px);box-shadow:3px 3px 0 #000}
+
+.skills-card .card-title{font-size:14px;font-weight:900;text-transform:uppercase;border-bottom:3px solid var(--line);padding-bottom:9px;margin-bottom:14px;letter-spacing:.05em}
 .skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.skill{border:3px solid #000;background:#fff;padding:10px 6px;text-align:center;font-size:12px;font-weight:900;display:flex;flex-direction:column;align-items:center;gap:5px;transition:.18s}
-.skill svg{width:24px;height:24px;display:block}
-.skill:hover{background:#000;color:#fff;box-shadow:4px 4px 0 var(--green);transform:translate(-2px,-2px)}
-.now-card{grid-column:1/-1;background:var(--green);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:18px 24px}
-.now-card .now-label{font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;display:inline-block;border:2px solid #000;padding:3px 8px;margin-bottom:8px}
-.now-card strong{display:block;font-size:clamp(16px,2.2vw,22px);font-weight:900;letter-spacing:-.03em;text-transform:uppercase}
-.now-card .now-side{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;border-bottom:2px solid #000}
+.skill{border:3px solid var(--line);background:var(--paper);color:var(--ink);padding:10px 6px;text-align:center;font-size:12px;font-weight:900;display:flex;flex-direction:column;align-items:center;gap:4px;transition:.18s}
+.skill svg{width:22px;height:22px;display:block}
+.skill small{font-family:var(--font-mono);font-size:10px;font-weight:700;opacity:.72}
+.skill:hover{background:var(--line);color:var(--paper);box-shadow:4px 4px 0 var(--green);transform:translate(-2px,-2px)}
+.skill:hover small{opacity:.95;color:var(--yellow)}
+[data-theme="dark"] .skill:hover small{color:#000}
+.skill.is-link{cursor:pointer}
+
+.now-card{
+  grid-column:1/-1;background:var(--green);color:#000;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:16px 22px;
+}
+.now-main{display:flex;align-items:center;gap:16px;flex:1;min-width:0}
+.now-thumb{
+  width:98px;aspect-ratio:16/9;flex:none;border:3px solid #000;background:#111;overflow:hidden;
+  box-shadow:3px 3px 0 #000;transition:transform .15s;cursor:pointer;padding:0;
+}
+.now-thumb:hover{transform:translate(-2px,-2px)}
+.now-thumb img{width:100%;height:100%;object-fit:cover}
+.now-copy{min-width:0;flex:1}
+.now-top{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.now-card .now-label{font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;display:inline-block;border:2px solid #000;background:var(--yellow);color:#000;padding:2px 7px}
+.now-pager{display:inline-flex;align-items:center;border:2px solid #000;background:#fff;color:#000;font-family:var(--font-mono);font-size:10px;font-weight:900}
+.now-pager button{width:22px;height:20px;display:grid;place-items:center;border:0;background:#fff;color:#000;cursor:pointer;padding:0;font-weight:900;line-height:1}
+.now-pager button:hover{background:var(--yellow)}
+.now-pager span{padding:0 6px;border-inline:2px solid #000;line-height:20px}
+.now-card strong{display:block;font-size:clamp(15px,2vw,19px);font-weight:900;letter-spacing:-.02em;line-height:1.35;color:#000}
+.now-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.now-actions .btn{padding:9px 14px;font-size:11px;white-space:nowrap}
+.now-card .now-side{font-size:12px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;border-bottom:2px solid #000;white-space:nowrap;padding:3px 4px;color:#000}
 .now-card .now-side:hover{background:var(--yellow)}
 
-/* ===== INNER PAGES ===== */
-.page{align-content:start;padding-block:6px 10px}
-.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:26px;padding-bottom:18px;border-bottom:4px solid #000;flex-wrap:wrap}
-.page-kicker{margin-bottom:8px}
-.page-title{font-size:clamp(42px,6.4vw,76px);font-weight:900;letter-spacing:-.07em;line-height:1;text-transform:uppercase}
-.page-sub{font-size:12px;font-weight:900;line-height:1.7;letter-spacing:.02em;text-align:right;max-width:36ch}
-.page-sub b{background:var(--yellow);padding:1px 5px}
+/* ===== WORKS PAGE ===== */
+.page{align-content:start;padding-block:4px 10px}
+.works-toolbar{
+  display:flex;flex-direction:column;gap:14px;
+  margin-bottom:20px;padding-bottom:16px;border-bottom:4px solid var(--line);
+}
+.works-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.works-heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.works-heading h1{font-size:clamp(22px,3.2vw,30px);font-weight:900;letter-spacing:-.03em;text-transform:uppercase;line-height:1.1}
+.count-pill{
+  font-family:var(--font-mono);font-size:12px;font-weight:900;
+  background:var(--yellow);color:#000;border:3px solid var(--line);padding:3px 10px;box-shadow:3px 3px 0 var(--shadow);
+}
+.search-box{position:relative;width:230px;max-width:100%;flex-shrink:0}
+.search-box svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;pointer-events:none;color:var(--ink)}
+.search-input{
+  width:100%;height:38px;padding:0 32px 0 34px;
+  background:var(--paper);color:var(--ink);border:3px solid var(--line);box-shadow:3px 3px 0 var(--shadow);
+  font-size:12px;font-weight:800;outline:none;transition:background .15s;
+}
+.search-input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.search-input:focus{background:var(--input-focus);box-shadow:4px 4px 0 var(--purple)}
+.works-controls{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.sort-btn,.rand-btn{
+  height:38px;padding:0 11px;display:inline-flex;align-items:center;gap:5px;
+  background:var(--paper);color:var(--ink);border:3px solid var(--line);box-shadow:3px 3px 0 var(--shadow);cursor:pointer;
+  font-size:12px;font-weight:900;white-space:nowrap;transition:background .14s,color .14s,transform .12s;
+}
+.sort-btn:hover{background:var(--yellow);color:#000;transform:translate(-1px,-1px)}
+.sort-btn[aria-pressed="true"]{background:var(--green);color:#000}
+.rand-btn{background:var(--series-bg)}
+.rand-btn:hover{background:var(--purple);color:#000;transform:translate(-1px,-1px)}
+.sort-btn svg,.rand-btn svg{width:14px;height:14px;flex:none}
+.search-clear{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  width:24px;height:24px;display:none;place-items:center;
+  border:0;background:transparent;color:var(--ink);cursor:pointer;font-size:16px;font-weight:900;line-height:1;
+}
+.search-clear.show{display:grid}
+.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.filter-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 12px;background:var(--paper);color:var(--ink);border:3px solid var(--line);cursor:pointer;
+  font-size:12px;font-weight:900;transition:background .14s,color .14s,transform .12s,box-shadow .12s;
+}
+.filter-btn:hover{background:var(--yellow);color:#000;transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--shadow)}
+.filter-btn[aria-pressed="true"]{background:var(--line);color:var(--paper);box-shadow:3px 3px 0 var(--green)}
+.filter-btn.is-series{background:var(--series-bg)}
+.filter-btn.is-series:hover{background:var(--purple);color:#000}
+.filter-btn.is-series[aria-pressed="true"]{background:var(--line);color:var(--paper);box-shadow:3px 3px 0 var(--purple)}
+.filter-btn .f-num{font-family:var(--font-mono);font-size:11px;opacity:.78}
+.filter-sep{width:2px;height:20px;background:var(--line);opacity:.28;margin-inline:2px}
+.series-banner{
+  display:none;align-items:center;gap:8px;margin-bottom:16px;padding:9px 14px;
+  background:var(--series-bg);border:3px solid var(--line);box-shadow:4px 4px 0 var(--purple);
+  font-size:12px;font-weight:900;
+}
+.series-banner.show{display:flex}
 
-/* works */
+/* works grid */
 .works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.work{background:#fff;border:var(--bw) solid #000;box-shadow:var(--sh) var(--sh) 0 #000;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;min-width:0}
-.work:hover{transform:translate(-4px,-4px);box-shadow:10px 10px 0 #000}
-.cover{position:relative;aspect-ratio:16/9;border-bottom:4px solid #000;background:#F4F4F4;overflow:hidden}
-.cover img{width:100%;height:100%;object-fit:cover}
-.cover.fallback::after{content:attr(data-fallback);position:absolute;inset:0;display:grid;place-items:center;background:var(--purple);font-size:54px;font-weight:900}
-.cover-tag{position:absolute;top:10px;left:10px;z-index:1}
-.work-body{padding:15px 16px 17px;display:flex;flex-direction:column;gap:0;flex:1;min-width:0}
-.work h2{font-size:clamp(16px,1.8vw,20px);font-weight:900;letter-spacing:-.04em;text-transform:uppercase;line-height:1.25}
-.work p{margin-top:7px;font-size:11px;font-weight:700;line-height:1.6;color:#333;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.work-actions{display:flex;gap:7px;margin-top:auto;padding-top:12px;align-items:center;justify-content:space-between}
-.work-actions .btn{padding:8px 10px;font-size:10px;flex:1}
-.work-actions .detail{font-size:10px;font-weight:900;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
-.work-actions .detail:hover{background:var(--yellow)}
+.work{
+  background:var(--paper);border:var(--bw) solid var(--line);box-shadow:var(--sh) var(--sh) 0 var(--shadow);
+  display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s;min-width:0;
+}
+.work:hover{transform:translate(-4px,-4px);box-shadow:10px 10px 0 var(--shadow)}
+.cover{
+  position:relative;aspect-ratio:16/9;border-bottom:4px solid var(--line);
+  background:#1A1A1A;overflow:hidden;cursor:pointer;padding:0;width:100%;border-top:0;border-left:0;border-right:0;
+}
+.cover img{width:100%;height:100%;object-fit:cover;transition:transform .28s ease}
+.work:hover .cover img{transform:scale(1.03)}
+.cover.fallback::after{content:attr(data-fallback);position:absolute;inset:0;display:grid;place-items:center;background:var(--purple);font-size:54px;font-weight:900;color:#000}
+.work-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:0;flex:1;min-width:0}
+.work-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.work-title-wrap{display:flex;align-items:flex-start;gap:7px;min-width:0}
+.order-badge{
+  flex:none;margin-top:2px;padding:1px 5px;background:#000;color:var(--yellow);border:2px solid var(--line);
+  font-family:var(--font-mono);font-size:11px;font-weight:900;line-height:1.2;
+}
+.work h2{
+  font-size:17px;font-weight:900;letter-spacing:-.02em;line-height:1.3;cursor:pointer;
+}
+.work h2:hover{text-decoration:underline;text-underline-offset:3px}
+.work-meta{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;
+  font-family:var(--font-mono);font-size:11px;font-weight:800;color:var(--ink);
+}
+.meta-chip{
+  display:inline-flex;align-items:center;gap:3px;
+  padding:2px 6px;background:var(--chip-bg);border:2px solid var(--line);line-height:1.2;
+}
+.meta-chip.plays{background:var(--chip-plays)}
+.meta-chip.score{background:var(--chip-score)}
+.meta-chip.pc{background:var(--chip-pc)}
+.work p{
+  margin-top:9px;font-size:12.5px;font-weight:600;line-height:1.6;color:var(--desc);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  cursor:pointer;
+}
+.work-actions{display:flex;gap:8px;margin-top:auto;padding-top:13px;align-items:center;justify-content:space-between}
+.work-actions .btn{padding:8px 10px;font-size:11px;flex:1}
+.work-actions .detail-btn{
+  padding:8px 10px;font-size:11px;font-weight:900;background:var(--paper);color:var(--ink);border:3px solid var(--line);
+  cursor:pointer;white-space:nowrap;transition:background .15s,color .15s;
+}
+.work-actions .detail-btn:hover{background:var(--purple);color:#000}
 
-/* footer */
-.footer{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:34px;border-top:3px dashed #000;padding-top:10px;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;flex-wrap:wrap}
+.empty-state{
+  grid-column:1/-1;background:var(--paper);border:var(--bw) solid var(--line);box-shadow:var(--sh) var(--sh) 0 var(--shadow);
+  padding:36px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;
+}
+.empty-state p{font-size:14px;font-weight:800;color:var(--ink)}
+
+/* ===== MODAL ===== */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);
+  display:none;place-items:center;padding:18px;
+}
+.modal-backdrop.open{display:grid}
+.modal{
+  width:min(620px,100%);max-height:min(88vh,820px);overflow:auto;
+  background:var(--paper);color:var(--ink);border:var(--bw) solid var(--line);box-shadow:10px 10px 0 var(--shadow);
+  display:flex;flex-direction:column;animation:modalIn .14s ease-out both;
+}
+@keyframes modalIn{from{transform:translateY(10px) scale(.98)}to{transform:none}}
+.modal-cover{position:relative;aspect-ratio:16/9;border-bottom:4px solid var(--line);background:#111;overflow:hidden;flex:none}
+.modal-cover img{width:100%;height:100%;object-fit:cover}
+.modal-close{
+  position:absolute;top:12px;right:12px;width:36px;height:36px;display:grid;place-items:center;
+  background:#fff;color:#000;border:3px solid #000;box-shadow:3px 3px 0 #000;cursor:pointer;font-size:20px;font-weight:900;line-height:1;
+}
+.modal-close:hover{background:var(--yellow)}
+.modal-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px}
+.modal-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.modal-title{font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.25}
+.modal-desc{font-size:14px;font-weight:600;line-height:1.75;color:var(--desc)}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;padding-top:6px}
+.modal-actions .btn{flex:1;min-width:140px}
+
+/* ===== BACK TO TOP ===== */
+.back-top{
+  position:fixed;right:20px;bottom:22px;z-index:45;
+  width:44px;height:44px;display:grid;place-items:center;
+  background:var(--yellow);color:#000;border:3px solid var(--line);box-shadow:4px 4px 0 var(--shadow);
+  cursor:pointer;opacity:0;pointer-events:none;transform:translateY(12px);
+  transition:opacity .18s,transform .18s,background .15s;
+}
+.back-top.show{opacity:1;pointer-events:auto;transform:none}
+.back-top:hover{background:var(--green);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--shadow)}
+.back-top svg{width:20px;height:20px}
+
+/* ===== FOOTER ===== */
+.footer{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:36px;
+  border-top:3px dashed var(--line);padding-top:12px;font-size:12px;font-weight:900;
+  letter-spacing:.03em;flex-wrap:wrap;
+}
+.footer-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.footer-links a{border-bottom:2px solid transparent;padding:1px 3px}
+.footer-links a:hover{background:var(--yellow);color:#000;border-bottom-color:#000}
 
 @media(max-width:860px){
-  .nav a:not(.brand){padding:12px 14px;font-size:12px}
+  .nav a{padding:11px 14px;font-size:12px}
   .bento{gap:15px}
   .card{padding:18px}
+  .works{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .now-card{flex-wrap:wrap}
+  .now-actions{width:100%;justify-content:flex-start}
 }
 @media(max-width:660px){
   body{padding:10px;gap:12px}
-  .nav a:not(.brand){padding:10px 8px;font-size:10px;letter-spacing:0}
-  .brand{width:42px;font-size:19px}
-  .lang-btn{padding:0 9px;font-size:10px}
+  .header{top:8px}
+  .nav a{padding:10px 11px;font-size:11px;letter-spacing:0}
+  .lang-btn{padding:0 10px;font-size:11px}
   .lang-btn .label{display:none}
+  .theme-btn{width:40px}
   .bento{grid-template-columns:1fr;gap:14px}
-  .profile,.now-card{grid-column:1/-1;grid-row:auto;min-height:0;padding:24px 16px}
-  .clock-card,.skills-card{grid-column:1/-1}
+  .profile,.now-card,.clock-card,.skills-card{grid-column:1/-1;grid-row:auto;min-height:0}
+  .profile{padding:24px 16px}
+  .now-card{padding:16px}
+  .now-thumb{width:76px}
   .works{grid-template-columns:1fr}
-  .page-head{align-items:flex-start}
-  .page-sub{text-align:left}
-  .channels{grid-template-columns:1fr}
+  .works-controls{width:100%;flex-wrap:wrap}
+  .search-box{width:100%;flex:1 1 180px}
+  .modal-body{padding:16px}
+  .back-top{right:14px;bottom:16px;width:40px;height:40px}
   .footer{justify-content:center;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){
@@ -182,7 +404,7 @@ ul{margin:0;padding:0;list-style:none}
   <div class="wrap">
     <nav class="nav" aria-label="主导航">
       <a href="#home" data-view="home" class="active" data-i="navHome" aria-current="page">主页</a>
-      <a href="#works" data-view="works" data-i="navWorks">作品</a>
+      <a href="#works" data-view="works"><span data-i="navWorks">作品</span><span class="nav-count" id="navCount">30</span></a>
       <div class="locale">
         <button class="lang-btn" id="langBtn" aria-expanded="false" aria-label="选择语言">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.6" ry="8.5"/><path d="M3.5 12h17"/></svg>
@@ -191,9 +413,16 @@ ul{margin:0;padding:0;list-style:none}
         </button>
         <div class="locale-panel" id="langPanel" role="group" aria-label="选择语言">
           <button type="button" lang="zh-CN" data-lang="zh" aria-pressed="true"><span>简体中文</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 4 4L19 6"/></svg></button>
+          <button type="button" lang="zh-TW" data-lang="zht" aria-pressed="false"><span>繁體中文</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 4 4L19 6"/></svg></button>
           <button type="button" lang="en" data-lang="en" aria-pressed="false"><span>English</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 4 4L19 6"/></svg></button>
+          <button type="button" lang="ja" data-lang="ja" aria-pressed="false"><span>日本語</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 4 4L19 6"/></svg></button>
+          <button type="button" lang="ko" data-lang="ko" aria-pressed="false"><span>한국어</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 4 4L19 6"/></svg></button>
         </div>
       </div>
+      <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="切换深夜模式" title="切换深夜模式">
+        <svg class="ic-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="ic-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+      </button>
     </nav>
   </div>
 </header>
@@ -205,14 +434,14 @@ ul{margin:0;padding:0;list-style:none}
     <div class="bento">
       <article class="card profile">
         <div class="avatar-wrap">
-          <img class="avatar" src="https://github.com/csotour.png" alt="Bobby Wang 的头像" id="avatar">
+          <img class="avatar" src="./avatar.png" alt="Bobby Wang 的头像" id="avatar">
           <div class="avatar-fallback" id="avatarFallback" aria-hidden="true">B</div>
         </div>
         <h1 class="name" id="homeName">Bobby Wang</h1>
         <span class="role" data-i="role">软件测试 &amp; AI 开发</span>
-        <p class="quote">“<span id="typedQuote"></span><span class="cursor" aria-hidden="true">_</span>”</p>
+        <p class="quote"><span class="quote-inner"><span class="quote-mark">“</span><span id="typedQuote"></span><span class="cursor" aria-hidden="true">_</span><span class="quote-mark">”</span></span></p>
         <div class="buttons">
-          <a class="btn" href="https://www.bobbywang.top/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 512 512" fill="currentColor" style="width:15px;height:15px;flex:none"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm50.7-186.9L162.4 380.6c-19.4 7.5-38.5-11.6-31-31l55.5-144.3c3.3-8.5 9.9-15.1 18.4-18.4l144.3-55.5c19.4-7.5 38.5 11.6 31 31L325.1 306.7c-3.2 8.5-9.9 15.1-18.4 18.4zM288 256a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></svg><span data-i="blogButton">Visit Blog</span></a>
+          <a class="btn primary" href="https://www.bobbywang.top/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 512 512" fill="currentColor" style="width:15px;height:15px;flex:none"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm50.7-186.9L162.4 380.6c-19.4 7.5-38.5-11.6-31-31l55.5-144.3c3.3-8.5 9.9-15.1 18.4-18.4l144.3-55.5c19.4-7.5 38.5 11.6 31 31L325.1 306.7c-3.2 8.5-9.9 15.1-18.4 18.4zM288 256a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></svg><span data-i="blogButton">访问博客</span></a>
           <a class="btn alt" href="https://github.com/csotour" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 496 512" fill="currentColor" style="width:15px;height:15px;flex:none"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg><span>GitHub</span></a>
         </div>
       </article>
@@ -220,97 +449,281 @@ ul{margin:0;padding:0;list-style:none}
       <article class="card clock-card" aria-label="当前时间">
         <div class="clock-time" id="clock">00:00</div>
         <div class="clock-date" id="date">LOADING</div>
+        <a class="clock-stat" href="#works" data-view="works" id="clockStat">30 部原创作品 →</a>
       </article>
 
       <article class="card skills-card">
-        <div class="card-title" data-i="skillTitle">Tech Stack</div>
+        <div class="card-title" data-i="skillTitle">技术栈</div>
         <div class="skill-grid">
-          <div class="skill"><svg aria-hidden="true" viewBox="0 0 448 512" fill="currentColor" style="width:24px;height:24px;flex:none"><path d="M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2h-40.1v47.4c0 36.8-31.2 67.8-66.8 67.8H172.7c-29.2 0-53.4 25-53.4 54.3v101.8c0 29 25.2 46 53.4 54.3 33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3v-40.7H226.2v-13.6h160.2c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6zM286.2 404c11.1 0 20.1 9.1 20.1 20.3 0 11.3-9 20.4-20.1 20.4-11 0-20.1-9.2-20.1-20.4.1-11.3 9.1-20.3 20.1-20.3zM167.8 248.1h106.8c29.7 0 53.4-24.5 53.4-54.3V91.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8.1-45.2 8-53.4 24.7-53.4 55.6v40.7h106.9v13.6h-147c-31.1 0-58.3 18.7-66.8 54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2H101v-48.8c0-35.3 30.5-66.4 66.8-66.4zm-6.7-142.6c-11.1 0-20.1-9.1-20.1-20.3.1-11.3 9-20.4 20.1-20.4 11 0 20.1 9.2 20.1 20.4s-9 20.3-20.1 20.3z"/></svg>Python</div>
-          <div class="skill"><svg aria-hidden="true" viewBox="0 0 512 512" fill="currentColor" style="width:24px;height:24px;flex:none"><path d="M256 0c53 0 96 43 96 96v3.6c0 15.7-12.7 28.4-28.4 28.4H188.4c-15.7 0-28.4-12.7-28.4-28.4V96c0-53 43-96 96-96zM41.4 105.4c12.5-12.5 32.8-12.5 45.3 0l64 64c.7 .7 1.3 1.4 1.9 2.1c14.2-7.3 30.4-11.4 47.5-11.4H312c17.1 0 33.2 4.1 47.5 11.4c.6-.7 1.2-1.4 1.9-2.1l64-64c12.5-12.5 32.8-12.5 45.3 0s12.5 32.8 0 45.3l-64 64c-.7 .7-1.4 1.3-2.1 1.9c6.2 12 10.1 25.3 11.1 39.5H480c17.7 0 32 14.3 32 32s-14.3 32-32 32H416c0 24.6-5.5 47.8-15.4 68.6c2.2 1.3 4.2 2.9 6 4.8l64 64c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0l-63.1-63.1c-24.5 21.8-55.8 36.2-90.3 39.6V240c0-8.8-7.2-16-16-16s-16 7.2-16 16V479.2c-34.5-3.4-65.8-17.8-90.3-39.6L86.6 502.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l64-64c1.9-1.9 3.9-3.4 6-4.8C101.5 367.8 96 344.6 96 320H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H96.3c1.1-14.1 5-27.5 11.1-39.5c-.7-.6-1.4-1.2-2.1-1.9l-64-64c-12.5-12.5-12.5-32.8 0-45.3z"/></svg>QA</div>
-          <div class="skill"><svg aria-hidden="true" viewBox="0 0 640 512" fill="currentColor" style="width:24px;height:24px;flex:none"><path d="M320 0c17.7 0 32 14.3 32 32V96H472c39.8 0 72 32.2 72 72V440c0 39.8-32.2 72-72 72H168c-39.8 0-72-32.2-72-72V168c0-39.8 32.2-72 72-72H288V32c0-17.7 14.3-32 32-32zM208 384c-8.8 0-16 7.2-16 16s7.2 16 16 16h32c8.8 0 16-7.2 16-16s-7.2-16-16-16H208zm96 0c-8.8 0-16 7.2-16 16s7.2 16 16 16h32c8.8 0 16-7.2 16-16s-7.2-16-16-16H304zm96 0c-8.8 0-16 7.2-16 16s7.2 16 16 16h32c8.8 0 16-7.2 16-16s-7.2-16-16-16H400zM264 256a40 40 0 1 0 -80 0 40 40 0 1 0 80 0zm152 40a40 40 0 1 0 0-80 40 40 0 1 0 0 80zM48 224H64V416H48c-26.5 0-48-21.5-48-48V272c0-26.5 21.5-48 48-48zm544 0c26.5 0 48 21.5 48 48v96c0 26.5-21.5 48-48 48H576V224h16z"/></svg>AI</div>
-          <div class="skill"><svg aria-hidden="true" viewBox="0 0 640 512" fill="currentColor" style="width:24px;height:24px;flex:none"><path d="M192 64C86 64 0 150 0 256S86 448 192 448H448c106 0 192-86 192-192s-86-192-192-192H192zM496 168a40 40 0 1 1 0 80 40 40 0 1 1 0-80zM392 304a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM168 200c0-13.3 10.7-24 24-24s24 10.7 24 24v32h32c13.3 0 24 10.7 24 24s-10.7 24-24 24H216v32c0 13.3-10.7 24-24 24s-24-10.7-24-24V280H136c-13.3 0-24-10.7-24-24s10.7-24 24-24h32V200z"/></svg>Game</div>
+          <div class="skill"><svg aria-hidden="true" viewBox="0 0 448 512" fill="currentColor"><path d="M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2h-40.1v47.4c0 36.8-31.2 67.8-66.8 67.8H172.7c-29.2 0-53.4 25-53.4 54.3v101.8c0 29 25.2 46 53.4 54.3 33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3v-40.7H226.2v-13.6h160.2c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6zM286.2 404c11.1 0 20.1 9.1 20.1 20.3 0 11.3-9 20.4-20.1 20.4-11 0-20.1-9.2-20.1-20.4.1-11.3 9.1-20.3 20.1-20.3zM167.8 248.1h106.8c29.7 0 53.4-24.5 53.4-54.3V91.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8.1-45.2 8-53.4 24.7-53.4 55.6v40.7h106.9v13.6h-147c-31.1 0-58.3 18.7-66.8 54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2H101v-48.8c0-35.3 30.5-66.4 66.8-66.4zm-6.7-142.6c-11.1 0-20.1-9.1-20.1-20.3.1-11.3 9-20.4 20.1-20.4 11 0 20.1 9.2 20.1 20.4s-9 20.3-20.1 20.3z"/></svg><span>Python</span><small>Auto</small></div>
+          <div class="skill"><svg aria-hidden="true" viewBox="0 0 512 512" fill="currentColor"><path d="M256 0c53 0 96 43 96 96v3.6c0 15.7-12.7 28.4-28.4 28.4H188.4c-15.7 0-28.4-12.7-28.4-28.4V96c0-53 43-96 96-96zM41.4 105.4c12.5-12.5 32.8-12.5 45.3 0l64 64c.7 .7 1.3 1.4 1.9 2.1c14.2-7.3 30.4-11.4 47.5-11.4H312c17.1 0 33.2 4.1 47.5 11.4c.6-.7 1.2-1.4 1.9-2.1l64-64c12.5-12.5 32.8-12.5 45.3 0s12.5 32.8 0 45.3l-64 64c-.7 .7-1.4 1.3-2.1 1.9c6.2 12 10.1 25.3 11.1 39.5H480c17.7 0 32 14.3 32 32s-14.3 32-32 32H416c0 24.6-5.5 47.8-15.4 68.6c2.2 1.3 4.2 2.9 6 4.8l64 64c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0l-63.1-63.1c-24.5 21.8-55.8 36.2-90.3 39.6V240c0-8.8-7.2-16-16-16s-16 7.2-16 16V479.2c-34.5-3.4-65.8-17.8-90.3-39.6L86.6 502.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l64-64c1.9-1.9 3.9-3.4 6-4.8C101.5 367.8 96 344.6 96 320H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H96.3c1.1-14.1 5-27.5 11.1-39.5c-.7-.6-1.4-1.2-2.1-1.9l-64-64c-12.5-12.5-12.5-32.8 0-45.3z"/></svg><span>QA</span><small>Test</small></div>
+          <div class="skill"><svg aria-hidden="true" viewBox="0 0 640 512" fill="currentColor"><path d="M320 0c17.7 0 32 14.3 32 32V96H472c39.8 0 72 32.2 72 72V440c0 39.8-32.2 72-72 72H168c-39.8 0-72-32.2-72-72V168c0-39.8 32.2-72 72-72H288V32c0-17.7 14.3-32 32-32zM208 384c-8.8 0-16 7.2-16 16s7.2 16 16 16h32c8.8 0 16-7.2 16-16s-7.2-16-16-16H208zm96 0c-8.8 0-16 7.2-16 16s7.2 16 16 16h32c8.8 0 16-7.2 16-16s-7.2-16-16-16H304zm96 0c-8.8 0-16 7.2-16 16s7.2 16 16 16h32c8.8 0 16-7.2 16-16s-7.2-16-16-16H400zM264 256a40 40 0 1 0 -80 0 40 40 0 1 0 80 0zm152 40a40 40 0 1 0 0-80 40 40 0 1 0 0 80zM48 224H64V416H48c-26.5 0-48-21.5-48-48V272c0-26.5 21.5-48 48-48zm544 0c26.5 0 48 21.5 48 48v96c0 26.5-21.5 48-48 48H576V224h16z"/></svg><span>AI</span><small>Agent</small></div>
+          <a class="skill is-link" href="#works" data-view="works"><svg aria-hidden="true" viewBox="0 0 640 512" fill="currentColor"><path d="M192 64C86 64 0 150 0 256S86 448 192 448H448c106 0 192-86 192-192s-86-192-192-192H192zM496 168a40 40 0 1 1 0 80 40 40 0 1 1 0-80zM392 304a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM168 200c0-13.3 10.7-24 24-24s24 10.7 24 24v32h32c13.3 0 24 10.7 24 24s-10.7 24-24 24H216v32c0 13.3-10.7 24-24 24s-24-10.7-24-24V280H136c-13.3 0-24-10.7-24-24s10.7-24 24-24h32V200z"/></svg><span>Game</span><small id="skillGameCount">30 ↗</small></a>
         </div>
       </article>
 
       <article class="card now-card">
-        <div><span class="now-label" data-i="nowLabel">Just Published</span><strong data-i="nowText">大佛普罗 — 1996 年雁江镇巨佛落成之夜</strong></div>
-        <a class="now-side" href="#works" data-view="works" data-i="nowSide">查看作品 →</a>
+        <div class="now-main">
+          <button type="button" class="now-thumb" id="nowThumb" aria-label="查看作品简介">
+            <img id="nowThumbImg" src="https://miyeji.cn/uploads/covers/thumbs/1798527872754-83dc1a3095261734-480.webp" alt="千禧梦魇">
+          </button>
+          <div class="now-copy">
+            <div class="now-top">
+              <span class="now-label" id="nowLabel">新作发布</span>
+              <div class="now-pager" aria-label="切换精选作品">
+                <button type="button" id="nowPrev" aria-label="上一部">‹</button>
+                <span id="nowIdx">1/3</span>
+                <button type="button" id="nowNext" aria-label="下一部">›</button>
+              </div>
+            </div>
+            <strong id="nowText">千禧梦魇 — 1999年跨年夜，楼道灯一层层亮到家门口</strong>
+          </div>
+        </div>
+        <div class="now-actions">
+          <a class="btn dark" id="nowPlayBtn" href="https://qiandao.com/spu?id=1083411443577034114" target="_blank" rel="noopener"><span data-i="nowPlay">立即体验</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 18 18 6m-8 0h8v8"/></svg></a>
+          <a class="now-side" href="#works" data-view="works" data-i="nowSide">全部作品 →</a>
+        </div>
       </article>
     </div>
   </section>
 
   <!-- WORKS -->
   <section class="view page" id="works" aria-labelledby="worksKicker">
-    <div class="page-head">
-      <h1 class="tag page-kicker" id="worksKicker" data-i="worksKicker">全部作品</h1>
+    <div class="works-toolbar">
+      <div class="works-top">
+        <div class="works-heading">
+          <h1 id="worksKicker" data-i="worksKicker">全部作品</h1>
+          <span class="count-pill" id="worksCountPill">30</span>
+        </div>
+        <div class="works-controls">
+          <div class="search-box">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input class="search-input" id="worksSearch" type="search" autocomplete="off" placeholder="搜索作品名或关键词…">
+            <button class="search-clear" id="searchClear" type="button" aria-label="清除搜索">×</button>
+          </div>
+          <button class="sort-btn" id="sortBtn" type="button" aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h13M3 12h9M3 18h5M17 8v10m0 0-3-3m3 3 3-3"/></svg>
+            <span id="sortLabel">按最新</span>
+          </button>
+          <button class="rand-btn" id="randBtn" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/></svg>
+            <span data-i="randBtn">随机一部</span>
+          </button>
+        </div>
+      </div>
+      <div class="filters" id="worksFilters" role="group" aria-label="筛选作品"></div>
     </div>
+    <div class="series-banner" id="seriesBanner"></div>
     <div class="works" id="worksGrid"></div>
   </section>
 
-
 </main>
 
-<footer class="footer wrap">© 2026 Bobby Wang</footer>
+<div class="modal-backdrop" id="workModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal">
+    <div class="modal-cover">
+      <img id="modalImg" src="" alt="">
+      <button class="modal-close" id="modalClose" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-title-row">
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <span id="modalTagWrap"></span>
+      </div>
+      <div class="work-meta" id="modalMeta"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-actions">
+        <a class="btn primary" id="modalPlay" href="#" target="_blank" rel="noopener"><span data-i="playBtn">开始体验</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 18 18 6m-8 0h8v8"/></svg></a>
+        <a class="btn alt" id="modalDetail" href="#" target="_blank" rel="noopener"><span data-i="detailBtn">作品详情</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 18 18 6m-8 0h8v8"/></svg></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button class="back-top" id="backTop" type="button" aria-label="返回顶部">
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+</button>
+
+<footer class="footer wrap">
+  <span>© 2026 Bobby Wang</span>
+  <div class="footer-links">
+    <a href="https://miyeji.cn/creators/cmshb0drl0v2bncapz9ethc98" target="_blank" rel="noopener" data-i="creatorLink">谜页集主页 ↗</a>
+    <a href="https://qiandao.com/game-creators?author=Bobby" target="_blank" rel="noopener" data-i="qiandaoLink">千岛主页 ↗</a>
+    <a href="https://www.bobbywang.top/" target="_blank" rel="noopener" data-i="blogButton">访问博客</a>
+    <a href="https://github.com/csotour" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://xhslink.com/o/2kwtSstcqLv" target="_blank" rel="noopener" data-i="xhsLink">小红书：Bobby ↗</a>
+  </div>
+</footer>
 
 <script>
 (function(){
   "use strict";
   var D={
-    siteTitle:{zh:"Bobby Wang | 作品集",en:"Bobby Wang | Portfolio"},
-    metaDesc:{zh:"Bobby Wang — 软件测试与 AI 开发者。做工具，也做故事。",en:"Bobby Wang — Software QA & AI Developer. Tools and stories."},
-    skip:{zh:"跳到正文",en:"Skip to content"},
-    navLabel:{zh:"主导航",en:"Main navigation"},langLabel:{zh:"选择语言",en:"Choose language"},
-    navHome:{zh:"主页",en:"Home"},navWorks:{zh:"作品",en:"Works"},
-    role:{zh:"软件测试 & AI 开发",en:"SOFTWARE QA & AI DEV"},
-    blogButton:{zh:"访问博客",en:"Visit Blog"},skillTitle:{zh:"技术栈",en:"Tech Stack"},
-    nowLabel:{zh:"新作发布",en:"Just Published"},nowText:{zh:"千禧梦魇 — 1999年跨年夜，楼道灯一层层亮到家门口",en:"Millennium Nightmare — the stairwell lights switch on floor by floor"},nowSide:{zh:"查看作品 →",en:"VIEW WORKS →"},
-    worksKicker:{zh:"全部作品",en:"All Works"},
-    tagNew:{zh:"新作",en:"NEW"},tagScary:{zh:"含惊吓",en:"SCARY"},tagHot:{zh:"热门",en:"HOT"},
-    coverAlt:{zh:"作品封面",en:"cover"},
-    playBtn:{zh:"开始体验",en:"Play"},detailBtn:{zh:"作品详情",en:"Details"},
-    quote:{zh:"站在巨人的肩膀上，我们也要成为巨人的一部分。",en:"Standing on the shoulders of giants, we should also become part of them."}
+    siteTitle:{zh:"Bobby Wang | 作品集",zht:"Bobby Wang | 作品集",en:"Bobby Wang | Portfolio",ja:"Bobby Wang | 作品集",ko:"Bobby Wang | 포트폴리오"},
+    metaDesc:{zh:"Bobby Wang — 软件测试与 AI 开发者。做工具，也做故事。",zht:"Bobby Wang — 軟體測試與 AI 開發者。做工具，也做故事。",en:"Bobby Wang — Software QA & AI Developer. Tools and stories.",ja:"Bobby Wang — ソフトウェアQA・AI開発者。ツールも、物語も。",ko:"Bobby Wang — 소프트웨어 QA 및 AI 개발자. 도구와 이야기를 만듭니다."},
+    skip:{zh:"跳到正文",zht:"跳至正文",en:"Skip to content",ja:"本文へスキップ",ko:"본문으로 건너뛰기"},
+    navLabel:{zh:"主导航",zht:"主導覽",en:"Main navigation",ja:"メインナビゲーション",ko:"주 내비게이션"},
+    langLabel:{zh:"选择语言",zht:"選擇語言",en:"Choose language",ja:"言語を選択",ko:"언어 선택"},
+    navHome:{zh:"主页",zht:"首頁",en:"Home",ja:"ホーム",ko:"홈"},
+    navWorks:{zh:"作品",zht:"作品",en:"Works",ja:"作品",ko:"작품"},
+    role:{zh:"软件测试 & AI 开发",zht:"軟體測試 & AI 開發",en:"SOFTWARE QA & AI DEV",ja:"ソフトウェアQA ＆ AI開発",ko:"소프트웨어 QA & AI 개발"},
+    blogButton:{zh:"访问博客",zht:"造訪部落格",en:"Visit Blog",ja:"ブログを見る",ko:"블로그 방문"},
+    creatorLink:{zh:"谜页集主页 ↗",zht:"謎頁集主頁 ↗",en:"Miyeji Profile ↗",ja:"Miyeji ページ ↗",ko:"Miyeji 프로필 ↗"},
+    qiandaoLink:{zh:"千岛主页 ↗",zht:"千島主頁 ↗",en:"Qiandao Profile ↗",ja:"Qiandao ページ ↗",ko:"Qiandao 프로필 ↗"},
+    xhsLink:{zh:"小红书：Bobby ↗",zht:"小紅書：Bobby ↗",en:"RedNote: Bobby ↗",ja:"小紅書：Bobby ↗",ko:"샤오홍슈: Bobby ↗"},
+    themeLabel:{zh:"切换深夜模式",zht:"切換深夜模式",en:"Toggle dark mode",ja:"ダークモード切替",ko:"다크 모드 전환"},
+    skillTitle:{zh:"技术栈",zht:"技術棧",en:"Tech Stack",ja:"技術スタック",ko:"기술 스택"},
+    clockLabel:{zh:"当前时间",zht:"當前時間",en:"Current time",ja:"現在時刻",ko:"현재 시각"},
+    clockStat:{zh:"{n} 部原创作品 →",zht:"{n} 部原創作品 →",en:"{n} ORIGINAL WORKS →",ja:"{n} 作品を見る →",ko:"{n}개 오리지널 작품 →"},
+    avatarAlt:{zh:"Bobby Wang 的头像",zht:"Bobby Wang 的頭像",en:"Bobby Wang's avatar",ja:"Bobby Wang のプロフィール写真",ko:"Bobby Wang의 프로필 사진"},
+    nowLabel:{zh:"新作发布",zht:"新作發布",en:"Just Published",ja:"新作公開",ko:"신작 공개"},
+    spotHotLabel:{zh:"人气代表",zht:"人氣代表",en:"Most Popular",ja:"人気代表作",ko:"인기 대표작"},
+    spotScoreLabel:{zh:"高分口碑",zht:"高分口碑",en:"Top Rated ★ 4.7",ja:"高評価 ★ 4.7",ko:"높은 평점 ★ 4.7"},
+    nowText:{zh:"千禧梦魇 — 1999年跨年夜，楼道灯一层层亮到家门口",zht:"千禧夢魘 — 1999年跨年夜，樓道燈一層層亮到家門口",en:"Millennium Nightmare — the stairwell lights switch on floor by floor",ja:"ミレニアム・ナイトメア — 1999年の大晦日、階段の灯りが一階ずつ自宅の前に灯る",ko:"밀레니엄 나이트메어 — 1999년 새해 전날, 계단 불이 한 층씩 현관까지 켜진다"},
+    spotHotText:{zh:"未退出的夏天 — 十二年后，失踪同学停用的 Q 空间突然访问了你",zht:"未退出的夏天 — 十二年後，失蹤同學停用的 Q 空間突然造訪了你",en:"The Summer Never Left — 12 years later, a vanished classmate's dormant QQ Zone visits you",ja:"ログアウトしない夏 — 12年後、消えた級友の停止中アカウントから足あとが届く",ko:"로그아웃하지 않은 여름 — 12년 뒤 사라진 급우의 휴면 계정이 당신을 찾아왔다"},
+    spotScoreText:{zh:"妈，这个杀马特号是你？！ — 开机弹出尘封 18 年的老妈非主流 QQ 2008",zht:"媽，這個殺馬特號是你？！ — 開機彈出塵封 18 年的老媽非主流 QQ 2008",en:"Mom, Is This Your Emo Account?! — an 18-year-old QQ 2008 launches itself on the family PC",ja:"ママ、これがあなたの昔のQQアカウント？！ — 18年眠っていた母の黒歴史QQが自動起動",ko:"엄마, 이 샤마터 계정 네 거야?! — 18년간 잠들어 있던 엄마의 QQ 2008이 자동으로 뜬다"},
+    nowPlay:{zh:"立即体验",zht:"立即體驗",en:"Play Now",ja:"今すぐプレイ",ko:"지금 플레이"},
+    nowSide:{zh:"全部作品 →",zht:"全部作品 →",en:"All Works →",ja:"すべての作品 →",ko:"전체 작품 →"},
+    worksKicker:{zh:"全部作品",zht:"全部作品",en:"All Works",ja:"すべての作品",ko:"전체 작품"},
+    tagNew:{zh:"新作",zht:"新作",en:"NEW",ja:"新作",ko:"신작"},
+    tagScary:{zh:"含惊吓",zht:"含驚嚇",en:"SCARY",ja:"ホラー要素",ko:"놀람 요소"},
+    tagHot:{zh:"热门",zht:"熱門",en:"HOT",ja:"人気",ko:"인기"},
+    filterAll:{zh:"全部",zht:"全部",en:"All",ja:"すべて",ko:"전체"},
+    filterNew:{zh:"新作",zht:"新作",en:"New",ja:"新作",ko:"신작"},
+    filterHot:{zh:"热门",zht:"熱門",en:"Hot",ja:"人気",ko:"인기"},
+    filterSafe:{zh:"无惊吓",zht:"無驚嚇",en:"No Scares",ja:"ホラーなし",ko:"놀람 없음"},
+    filterScary:{zh:"含惊吓",zht:"含驚嚇",en:"Scary",ja:"ホラー要素",ko:"놀람 요소"},
+    seriesDonghai:{zh:"东海档案",zht:"東海檔案",en:"Donghai",ja:"東海档案",ko:"동해 기록"},
+    seriesDafo:{zh:"大佛宇宙",zht:"大佛宇宙",en:"Dafu",ja:"大仏シリーズ",ko:"대불 시리즈"},
+    seriesPager:{zh:"寻呼系列",zht:"尋呼系列",en:"Pager",ja:"ポケベル",ko:"호출기"},
+    sortLatest:{zh:"按最新",zht:"按最新",en:"Latest",ja:"新着順",ko:"최신순"},
+    sortHot:{zh:"热门优先",zht:"熱門優先",en:"Popular",ja:"人気順",ko:"인기순"},
+    randBtn:{zh:"随机一部",zht:"隨機一部",en:"Surprise Me",ja:"ランダム",ko:"랜덤 추천"},
+    seriesTip:{zh:"{s} · 已按推荐游玩顺序排列（01 → 0{n}），避免剧透",zht:"{s} · 已按推薦遊玩順序排列（01 → 0{n}），避免劇透",en:"{s} · Ordered chronologically (01 → 0{n}) to avoid spoilers",ja:"{s} · ネタバレ防止のため推奨プレイ順（01 → 0{n}）で表示中",ko:"{s} · 스포일러 방지를 위해 추천 플레이 순서(01 → 0{n})로 정렬됨"},
+    pcOnly:{zh:"仅PC",zht:"僅PC",en:"PC Only",ja:"PCのみ",ko:"PC 전용"},
+    searchPh:{zh:"搜索作品名或关键词…",zht:"搜尋作品名或關鍵詞…",en:"Search works or keywords…",ja:"作品名やキーワードで検索…",ko:"작품명이나 키워드 검색…"},
+    emptyWorks:{zh:"没有找到匹配的作品，换个关键词或筛选试试。",zht:"沒有找到符合的作品，換個關鍵詞或篩選試試。",en:"No matching works found. Try another keyword or filter.",ja:"一致する作品が見つかりませんでした。",ko:"일치하는 작품이 없습니다."},
+    clearFilter:{zh:"重置筛选",zht:"重設篩選",en:"Reset Filters",ja:"リセット",ko:"초기화"},
+    coverAlt:{zh:"作品封面",zht:"作品封面",en:"cover",ja:"カバー画像",ko:"표지 이미지"},
+    playBtn:{zh:"开始体验",zht:"開始體驗",en:"Play",ja:"プレイする",ko:"플레이하기"},
+    detailBtn:{zh:"作品详情",zht:"作品詳情",en:"Details",ja:"詳細",ko:"상세 정보"},
+    previewBtn:{zh:"简介",zht:"簡介",en:"Info",ja:"概要",ko:"소개"},
+    playsUnit:{zh:"游玩",zht:"遊玩",en:"plays",ja:"プレイ",ko:"플레이"},
+    backTop:{zh:"返回顶部",zht:"返回頂部",en:"Back to top",ja:"トップへ戻る",ko:"맨 위로"},
+    closeModal:{zh:"关闭",zht:"關閉",en:"Close",ja:"閉じる",ko:"닫기"},
+    quote:{zh:"站在巨人的肩膀上，我们也要成为巨人的一部分。",zht:"站在巨人的肩膀上，我們也要成為巨人的一部分。",en:"Standing on the shoulders of giants, we should also become part of them.",ja:"巨人の肩に立つだけでなく、私たちも巨人のかけらになろう。",ko:"거인의 어깨에 설 뿐만 아니라, 우리도 거인의 일부가 되어야 한다."}
   };
-  // 19 public works from https://miyeji.cn/creators/cmshb0drl0v2bncapz9ethc98
+  var TIME_MAP={
+    "10-30分钟":{zh:"10-30分钟",zht:"10-30分鐘",en:"10–30m",ja:"10〜30分",ko:"10~30분"},
+    "30-60分钟":{zh:"30-60分钟",zht:"30-60分鐘",en:"30–60m",ja:"30〜60分",ko:"30~60분"},
+    "60-120分钟":{zh:"60-120分钟",zht:"60-120分鐘",en:"60–120m",ja:"60〜120分",ko:"60~120분"},
+    "1小时以上":{zh:"1小时以上",zht:"1小時以上",en:"1h+",ja:"1時間以上",ko:"1시간+"}
+  };
+  var LV_MAP={
+    "入门":{zh:"入门",zht:"入門",en:"Easy",ja:"入門",ko:"입문"},
+    "普通":{zh:"普通",zht:"普通",en:"Normal",ja:"普通",ko:"보통"},
+    "进阶":{zh:"进阶",zht:"進階",en:"Mid",ja:"中級",ko:"중급"},
+    "困难":{zh:"困难",zht:"困難",en:"Hard",ja:"難関",ko:"어려움"}
+  };
+  // 30 public works from https://miyeji.cn/creators/cmshb0drl0v2bncapz9ethc98
   var WORKS=[
-    {t:"千禧梦魇",d:"1999年12月31日，幸福新村六栋602室，你独自坐在旧电脑前等待新世纪。楼道里静得很，声控灯却一层一层亮到了家门口。千禧梦核与监控找异常的中式心理恐怖游戏，八路监控、百余项异常、七章故事、三种结局。",img:"1798527872754-83dc1a3095261734-480.webp",url:"https://qiandao.com/spu?id=1083411443577034114",page:"qian-xi-meng-yan",tag:"NEW",time:"30-60分钟",lv:"入门",plays:"606",te:"Millennium Nightmare",de:"On December 31, 1999, alone in Apartment 602 at Xingfu New Village, you wait for the new millennium at an old computer. The stairwell is silent, yet the motion-sensor lights switch on floor by floor up to your door. A Chinese psychological horror game of Y2K dreamcore and surveillance anomaly hunting — eight cameras, seven chapters, three endings."},
-    {t:"妈，这个杀马特号是你？！",d:"老妈让你开 2008 年的老电脑拷证件照，叮嘱「其他文件夹莫乱翻」。一开机却自动弹出尘封 18 年的 QQ 2008，网名「★葬爱·冷血小妖精★」，连老爸都私聊发来红包：「莫发家族群！爸再加两块！」",img:"1798165208777-27eab5f304278cbc-480.webp",url:"https://qiandao.com/spu?id=1081614787890125672",page:"ma-zhe-ge-sha-ma-te-hao-shi-ni",tag:"NEW",time:"30-60分钟",lv:"入门",plays:"",te:"Mom, Is This Your Emo Account?!",de:"Mom asks you to boot up the 2008 family PC to copy an old ID photo, warning you not to touch any other folder. Instead, an 18-year-old QQ 2008 launches itself under the name '★Zang'ai · Cold-Hearted Little Fairy★' — and even Dad sends a hush-money red packet: 'Don't post it in the family chat! I'll add two more.'"},
-    {t:"归海零点",d:"寻亲论坛的求助帖连同备份被删，删帖前 36 分钟你用这台电脑看过它。2002 年拆迁工人从旧诊所墙缝挖出一只铁盒，照片牵出一桩十五年前的旧案；离追诉期限只剩 72 小时，谁急着让照片消失？《东海档案》终章。",img:"1798541333212-deca127ba0f62e41-480.webp",url:"https://qiandao.com/spu?id=1080532271447977578",page:"gui-hai-ling-dian",tag:"",time:"30-60分钟",lv:"入门",plays:"",te:"Return to Sea, Zero Hour",de:"A missing-person forum post and its backup are deleted — 36 minutes after you viewed it on this computer. In the summer of 2002 a demolition worker found an iron box in a clinic wall; the photo points to a fifteen-year-old case. With 72 hours left before the statute of limitations expires, someone wants that image gone. Final chapter of the Donghai Archives."},
-    {t:"济世大厦",d:"坠楼者的工牌刷开了 17 楼会议室的门，可谁看见他本人进去？1997 年东海市，你在《东海日报》值夜班，失联三年的前辈老姜寄来一只装着机房硬盘的纸箱。明早六点资料室就要查封，趁电话线还通着，拨进大厦电脑调出货梯记录与旧账。《东海档案》第二部。",img:"1798541286669-c0f6153f6c77c277-480.webp",url:"https://qiandao.com/spu?id=1079824309440014925",page:"ji-shi-da-sha",tag:"",time:"30-60分钟",lv:"入门",plays:"",te:"Jishi Building",de:"A fallen man's badge opens the 17th-floor conference room — yet nobody saw him enter. Donghai, 1997: on the night shift at the Donghai Daily, you receive a box from your mentor Lao Jiang, missing for three years, holding a hard drive pulled from the building's server room. The archive is sealed at 6 a.m. Dial into the building's computer before the line goes dead. Book two of the Donghai Archives."},
-    {t:"五海旧案",d:"食堂夹层里发现 32 具遗体，那张 33 人合影上被涂黑的人是谁？1987 年五海工艺厂，报纸断言「集体轻生」。七年后你接手记者老姜的工位，放大照片、翻旧剪报、把一张张脸和花名册对起来——谁没出现在报道里？《东海档案》第一部。",img:"1798541222709-58180b67a8a3efc7-480.webp",url:"https://qiandao.com/game-spu?id=1078966497096824721",page:"wu-hai-jiu-an",tag:"",time:"30-60分钟",lv:"入门",plays:"",te:"The Wuhai Case",de:"Thirty-two bodies are found in the canteen mezzanine. Who is the blacked-out face in the 33-person group photo? In 1987 at the Wuhai Craft Factory, the papers called it a mass suicide. Seven years later you inherit reporter Lao Jiang's desk: enlarge the photo, dig up old clippings, match every face against the roster. Who was left out of the report? First installment of the Donghai Archives."},
-    {t:"启明书院",d:"2016 年冬，四川小城沱阳的名校「启明书院」突然被贴封条。从一封凌晨匿名长文开始，划词检索、翻贴吧天涯旧帖、用网页时光机比对合影裁剪痕、从酒店差评里拼出密码，把人物身份一条条钉上软木板。约 2 小时通关的档案检索与社会派悬疑。",img:"1796970700868-1f8089782bd90003-480.webp",url:"https://qimingshuyuan.pages.dev/",page:"qi-ming-shu-yuan",tag:"",time:"60-120分钟",lv:"进阶",plays:"",te:"Qiming Academy",de:"In the winter of 2016, the prestigious Qiming Academy in the fictional Sichuan town of Tuoyang is abruptly sealed. Starting from an anonymous essay posted at dawn, search keywords, dig through old Tieba and Tianya threads, compare cropped group photos in the Wayback Machine, and piece a password together from hotel reviews — pinning every identity to your corkboard. A two-hour archival mystery."},
-    {t:"堂单无名",d:"1995 年闰八月，黑松沟林场老宅院门红绳被割断、铜铃黑猫失踪；同月北京 375 路末班车失联、上海高架钻头连断、成都府南河拾获半块手写红布——四桩异闻，同一个月脉。你打开一台停留在 2004 年平安夜的浏览器镜像，三重结局、两幕反转。",img:"1796873949382-c96ba260538c414c-480.webp",url:"https://tangdanwuming.pages.dev/",page:"tang-dan-wu-ming",tag:"",time:"30-60分钟",lv:"入门",plays:"",te:"The Nameless Spirit Tablet",de:"In the leap eighth month of 1995, the red cord at the Lin family courtyard in Heisonggou is cut and a bell-wearing black cat vanishes. That same month, Beijing's last bus 375 disappears, drill bits snap on Shanghai's elevated road, and half a handwritten red cloth turns up under Chengdu's Funan River — four strange tales, one shared current. You open a browser mirror frozen on Christmas Eve 2004. Three endings, two twists."},
-    {t:"经多方核实，该地名不存在",d:"九鼎智算二期工地挖出一口老井，井底骸骨戴着 2006 年的警用表带，而地图上那个乡镇只剩一行字：「经多方核实，该地名不存在。」从一则晚报出发，翻出能拨回 1999 年的网页时光机——九个年代、38 个网页、3 大正式结局。",img:"1796347941680-57ff75a75286ca95-480.webp",url:"https://sandaokan.pages.dev/",page:"san-dao-kan",tag:"含惊吓",time:"60-120分钟",lv:"进阶",plays:"",te:"After Verification, This Place Name Does Not Exist",de:"An old well uncovered at the Jiuding Computing construction site holds a skeleton wearing a 2006 police watch strap. On the map, that township is reduced to one line: 'After verification, this place name does not exist.' Starting from an evening paper, you open a web time machine dialing back to 1999 — nine eras, 38 pages, three endings."},
-    {t:"葬爱家族档案室",d:"2026 年 11 月，你的邮箱里突然收到一封来自 2009 年 7 月 15 日的预约定时邮件。发件人是十七年前不告而别的女孩苏小满。在旧服务器彻底清空前的最后 72 小时，你在老友挂载的「飞扬网吧」里追查她的下落。",img:"1795755929244-bade9ea6c8b1a3e6-480.webp",url:"https://zangai2008.pages.dev/",page:"zang-ai-jia-zu-dang-an-shi",tag:"NEW",time:"30-60分钟",lv:"入门",plays:"1,303",te:"Zang’ai Family Archives",de:"In November 2026, an email scheduled for delivery arrives from July 15, 2009. The sender is Su Xiaoman, the girl who left without a word seventeen years ago. In the final 72 hours before the old server is wiped, you follow her trail through the “Feiyang Internet Cafe” mounted by an old friend."},
-    {t:"大佛麦克斯",d:"《大佛普罗》同世界观终作。2016年10月25日清晨，雁江镇老荒滩上那座烂尾仅18米的绿网假佛在暴雨夜突然亮灯转头，江雾里响起三声钟鸣。天亮后板房出现带血老人遗体，瘸腿更夫连夜失踪。",img:"1795751535695-e5c33f87e506fb7b-480.webp",url:"https://dafo-max.pages.dev/",page:"da-fo-mai-ke-si",tag:"NEW",time:"30-60分钟",lv:"入门",plays:"955",te:"Dafu Max",de:"The final chapter in the Dafu Puluo universe. On the morning of October 25, 2016, the 18-meter unfinished fake Buddha wrapped in green netting on Yancheng Town’s old wasteland suddenly lit up and turned its head during a rainstorm, as three bell tolls rang through the river fog. By dawn, a bloodied elderly body was found in a prefab cabin and the limping night watchman had vanished."},
-    {t:"大佛乌卓",d:"《大佛普罗》同世界观续作，独立可玩。2006 年夏，雁江镇民间科幻杂志《天外通讯》主编老唐与助理夜探「乌卓灵窟」后双双失联。你接手编辑部旧电脑，在废弃频道的脉冲、开光金佛与万人顶铝锅中寻找线索。",img:"1795751657379-808bf3b5bad2cd21-480.webp",url:"https://dafo-ultra.pages.dev/",page:"da-fo-wu-zhuo",tag:"",time:"30-60分钟",lv:"入门",plays:"931",te:"Dafu Ultra",de:"A standalone sequel set in the Dafu Puluo universe. In the summer of 2006, Old Tang, editor of Yancheng’s amateur sci-fi magazine “Extraterrestrial Newsletter”, and his assistant went missing after a night visit to the “Wuzhuo Spirit Cave”. You take over the editorial office’s old computer, searching for clues in pulses on abandoned channels, a consecrated golden Buddha and a crowd holding aluminum pots."},
-    {t:"大佛普罗",d:"1996年10月25日，雁江镇空心巨佛在浓雾中落成。前一夜江岸降下罕见的鱼雨，大典当天佛眼仍被朱红长布蒙住。",img:"1795106073372-2c353af351b60d6e-480.webp",url:"https://lumi.66rpg.com/works/4xxea1boc6io",page:"da-fo-pu-luo",tag:"NEW",time:"30-60分钟",lv:"入门",plays:"1,800",te:"Dafu Puluo",de:"On October 25, 1996, the hollow giant Buddha in Yancheng Town was unveiled in heavy fog. The night before, a rare rain of fish fell on the riverbank; on the ceremony day the Buddha’s eyes were still covered by a long vermilion cloth."},
-    {t:"逃离电梯",d:"第一人称密室解谜／规则怪谈。观察轿厢、收集并使用物品，在互相矛盾的信息中推断逃生路线。灯光再次亮起时，电梯里可能已经不一样了。",img:"1794453344506-9a7dbf20c73d136d-480.webp",url:"https://elevator-escape.pages.dev/",page:"tao-li-dian-ti",tag:"",time:"30-60分钟",lv:"入门",plays:"988",te:"Elevator Escape",de:"First-person escape-room puzzle / rule-based horror. Observe the cabin, collect and use items, and infer an escape route from contradictory clues. When the lights come back on, the elevator may not be the same."},
-    {t:"雁城动物园",d:"傍晚六点闭园，官网写着园内剩余访客 0 人。但你手里还攥着今天下午入园领的 071 号通行牌，网页上你的离园记录是空的。",img:"1793257350017-2e7b9e791c776fd7-480.webp",url:"https://yczoo.pages.dev/",page:"yan-cheng-dong-wu-yuan",tag:"",time:"30-60分钟",lv:"入门",plays:"2,062",te:"Yancheng Zoo",de:"The zoo closes at six. Its website says zero visitors remain. But you still hold ticket number 071 from this afternoon, and your exit record is blank."},
-    {t:"泰迪熊",d:"妹妹失踪后的第七天，她的泰迪熊还坐在房间里。打着手电找线索，陪它玩捉迷藏，拆开它的缝线——它的眼睛，好像在看着你。",img:"1792074434582-9bb088b08750d01a-480.webp",url:"https://teddyteddy.pages.dev/",page:"tai-di-xiong",tag:"含惊吓",time:"10-30分钟",lv:"入门",plays:"992",te:"Teddy Bear",de:"Seven days after his sister disappeared, her teddy bear still sits in the room. Search with a flashlight, play hide-and-seek, unpick its stitches — its eyes seem to be watching you."},
-    {t:"黄昏馆事件簿",d:"本格推理视觉游戏。暴雨夜，悬崖上的黄昏馆。馆主死在上锁的书房里：红茶有毒，唯一的钥匙就在他手边，窗外钟楼在 21:00 只敲了半声。",img:"1791876753295-662f736d9c137265-480.webp",url:"https://duskhouse-casefiles.pages.dev/",page:"huang-hun-guan-shi-jian-bo",tag:"",time:"30-60分钟",lv:"普通",plays:"508",te:"Dusk House Casefiles",de:"A classic whodunit. A stormy night at a cliffside manor. The owner is found dead in a locked study: the tea was poisoned, the only key lay at his hand, and the tower bell struck only half past nine."},
-    {t:"还灯",d:"2024年7月，沈星前往西南山区的「雾岭旧站」寻访一条在地图上被抹除的旧道。数日后她音讯全无。一台旧电脑，一个失踪的朋友。",img:"1793245919494-cbda4c3f6d8b1dbb-480.webp",url:"https://huandeng.pages.dev/",page:"wu-ling-jiu-zhan",tag:"含惊吓",time:"1小时以上",lv:"困难",plays:"199",te:"Return the Light",de:"In July 2024, Shen Xing travels to the mountains to visit a route erased from the map. Days later she goes silent. An old computer, a missing friend."},
-    {t:"寻呼1996：案外之声",d:"以1996年寻呼通信为核心的独立案件集。通过档案、证物与跨时空寻呼，帮助周为民在有限时间内作出判断；四宗案卷可独立游玩。",img:"1789967785478-04bcf357edce26a3-480.webp",url:"https://echo-puzzle-archives.pages.dev/",page:"xun-hu-1996-an-wai-zhi-sheng",tag:"",time:"1小时以上",lv:"入门",plays:"623",te:"Pager 1996: Voices Beyond the Case",de:"A standalone case collection built around 1996 pager communication. Through archives, evidence and cross-time pages, help Zhou Weimin decide in time. Four cases can be played independently."},
-    {t:"雁城南站",d:"故事从一宗二十九年前的失踪案开始。旧案因施工现场的一次发现被重新翻出，同一晚铁路系统里又出现了一条来历不明的运行记录。",img:"1789815937434-35838968eac7101d-480.webp",url:"https://yanchengnan.pages.dev/",page:"yan-cheng-nan-zhan",tag:"",time:"1小时以上",lv:"普通",plays:"734",te:"Yancheng South Station",de:"It begins with a disappearance twenty-nine years ago. A discovery at a construction site reopens the old case, and that same night an untraceable record appears in the railway system."},
-    {t:"午夜频率",d:"零点整，收音机自己开机。30 分钟真实倒计时，解开六个电台谜题，说出一句真话——然后选择走，还是不走。",img:"1789304740819-800c9e6191dbe768-480.webp",url:"https://midnight-fm.pages.dev/",page:"wu-ye-pin-lv-2",tag:"含惊吓",time:"30-60分钟",lv:"入门",plays:"1,531",te:"Midnight Frequency",de:"At midnight the radio switches itself on. A real 30-minute countdown, six radio puzzles, one truth to speak — then choose: leave, or stay."},
-    {t:"LUMEN · 归一",d:"你收到了失踪好友苏晚的手机。锁屏上留着两条通知：一条来自叫「归一」的系统，一条是苏晚的留言——「别点开那个圆」。",img:"1789115137205-80eee605d9d7b94c-480.webp",url:"https://lumen-guiyi.pages.dev/",page:"lumen-gui-yi",tag:"",time:"30-60分钟",lv:"普通",plays:"677",te:"LUMEN · Convergence",de:"You receive the phone of your missing friend Su Wan. Two notifications on the lock screen: one from a system called “Convergence”, one from Su Wan — “Don’t open that circle.”"},
-    {t:"福尔摩斯在21世纪",d:"以现代数字犯罪为主题的单人叙事推理网页游戏。证词可能不再来自人，而是智能门锁、监控录像、AI模型和一封可以被伪造的邮件。",img:"1789817367158-52be67704bfdf02b-480.webp",url:"https://sherlock-holmes-21st-century.pages.dev/",page:"fu-er-mo-si-zai-21-shi-ji",tag:"",time:"10-30分钟",lv:"入门",plays:"2,105",te:"Sherlock Holmes in the 21st Century",de:"A single-player narrative mystery about digital crime. Testimony may no longer come from people, but from smart locks, CCTV, AI models and an email that can be forged."},
-    {t:"地铁末班车",d:"微恐规则类怪谈。深夜 23:44，末班车进站。一台 CCTV 监控台、六个机位盯着车厢，车厢里贴着九条互相矛盾的乘车规则。",img:"1788245215421-9d1a9bf94b0b57d7-480.webp",url:"https://last-metro.pages.dev/",page:"di-tie-mo-ban-che",tag:"含惊吓",time:"10-30分钟",lv:"入门",plays:"1,266",te:"Last Metro",de:"A quiet rule-based horror. 23:44, the last train pulls in. A CCTV console, six cameras on the carriage, nine contradictory rules posted inside."},
-    {t:"寻呼2000",d:"寻呼系列第三部、终作。2027年的冬天，你在档案室遇见一份会呼吸的卷宗——无名女，二〇〇〇年元旦凌晨，雁城港码头。",img:"1787995356623-04adfa6de19c20a5-480.webp",url:"https://echo-puzzle3.pages.dev/",page:"xun-hu-2000",tag:"",time:"30-60分钟",lv:"入门",plays:"548",te:"Pager 2000",de:"The third and final installment. Winter 2027: in the archive room you find a file that breathes — an unnamed woman, New Year’s Day 2000, Yancheng harbour."},
-    {t:"寻呼1998",d:"寻呼系列第二部。年底库房清点，你在市局档案室销毁间翻到一台雁城寻呼台移交的银灰色数字机——它本该在世纪之交随台消失。",img:"1787899374874-bb446bd31ea74563-480.webp",url:"https://echo-puzzle2.pages.dev/",page:"xun-hu-1998",tag:"",time:"30-60分钟",lv:"入门",plays:"557",te:"Pager 1998",de:"The second installment. Year-end inventory: in the destruction room you find a silver-grey pager handed over by Yancheng’s pager station — it should have vanished with the station at the turn of the century."},
-    {t:"空座",d:"整理旧物时翻出十年前的高中毕业册。照片里最后一排靠窗的位置空着，像是有人被从画面里小心地剪掉了。可我明明记得那间教室。",img:"1787666176938-77ed5d00a11a9930-480.webp",url:"https://vacantseat.pages.dev/",page:"kong-zuo",tag:"",time:"30-60分钟",lv:"普通",plays:"877",te:"The Empty Seat",de:"Sorting through old things, you find a high-school yearbook from ten years ago. The window seat in the back row is empty, as if someone was carefully cut out of the picture. Yet you remember that classroom clearly."},
-    {t:"寻呼1996",d:"寻呼系列第一部。2026年深夜，办公桌抽屉里出现了一台神秘的寻呼机——另一头是 1996 年的刑警周为民。",img:"1787225216527-ebead6ff3ebf3c9f-480.webp",url:"https://echo-puzzle.pages.dev/",page:"xun-hu-1996",tag:"",time:"30-60分钟",lv:"入门",plays:"963",te:"Pager 1996",de:"The first installment. Late night 2026: a mysterious pager appears in your desk drawer — on the other end is Zhou Weimin, a detective from 1996."},
-    {t:"售后",d:"你在二手平台「闲转」上花 28 块买了一块西部数据 500G 二手硬盘。签收、拆包、插上电脑——然后它要求你输入密码。密码之后，才是开始。",img:"1787064888139-6fd572b24e63e9e9-480.webp",url:"https://aftersale-help.pages.dev/",page:"shou-hou",tag:"",time:"10-30分钟",lv:"入门",plays:"3,591",te:"After-Sale",de:"You buy a used 500GB Western Digital drive on a second-hand site for 28 yuan. Unwrap, plug it in — then it asks for a password. The password is only the beginning."},
-    {t:"四角游戏",d:"旧实验楼三层，四角游戏，四路监控，四份互相矛盾的口供。你只是偶然打开这份失效档案的访客：核对凭证、接入录像、比对记录。",img:"1786891431872-83468f7bda719132-480.webp",url:"https://four-corners-302.pages.dev/",page:"si-jiao-you-xi",tag:"含惊吓",time:"30-60分钟",lv:"普通",plays:"4,719",te:"Four Corners",de:"Third floor of an old lab, the four corners game, four cameras, four contradictory statements. You are just a visitor who happened to open this expired file: check credentials, patch into the footage, compare records."},
-    {t:"未退出的夏天",d:"2014年，一名同学在校园事故后从所有人的生活中消失。十二年后，她停用的 Q 空间账号突然访问了你。调查旧空间、聊天记录、校园档案和多个伪网站。",img:"1786084101500-a3aa5b0c9f0973ad-480.webp",url:"https://weituichudexiatian.pages.dev/",page:"wei-tui-chu-de-xia-tian",tag:"热门",time:"1小时以上",lv:"普通",plays:"6,043",te:"The Summer Never Left",de:"In 2014 a classmate vanished from everyone’s life after a school accident. Twelve years later, her dormant QQ Zone account visits you. Investigate the old space, chat logs, school archives and several fake websites."}
+    {t:"千禧梦魇",d:"1999年12月31日，幸福新村六栋602室，你独自坐在旧电脑前等待新世纪。楼道里静得很，声控灯却一层一层亮到了家门口。千禧梦核与监控找异常的中式心理恐怖游戏，八路监控、百余项异常、七章故事、三种结局。",img:"1798527872754-83dc1a3095261734-480.webp",url:"https://qiandao.com/spu?id=1083411443577034114",page:"qian-xi-meng-yan",tag:"NEW",time:"1小时以上",lv:"入门",plays:"606",te:"Millennium Nightmare",de:"On December 31, 1999, alone in Apartment 602 at Xingfu New Village, you wait for the new millennium at an old computer. The stairwell is silent, yet the motion-sensor lights switch on floor by floor up to your door. A Chinese psychological horror game of Y2K dreamcore and surveillance anomaly hunting — eight cameras, seven chapters, three endings.",tt:"千禧夢魘",dt:"1999年12月31日，幸福新村六棟602室，你獨自坐在舊電腦前等待新世紀。樓道裡靜得很，聲控燈卻一層一層亮到了家門口。千禧夢核與監控找異常的中式心理恐怖遊戲，八路監控、百餘項異常、七章故事、三種結局。",tj:"ミレニアム・ナイトメア",dj:"1999年12月31日、幸福新村6棟602号室。ひとりで古いパソコンの前で新世紀を待っている。廊下は静かなのに、音センサーの灯りが一階ずつ自宅の玄関まで灯っていく。千禧夢核と監視カメラの異常探しを組み合わせた中国製サイコロジカルホラー。8台のカメラ、100以上の異常、7章、3つの結末。",tk:"밀레니엄 나이트메어",dk:"1999년 12월 31일, 행복신촌 6동 602호. 홀로 낡은 컴퓨터 앞에 앉아 새 세기를 기다린다. 복도는 고요한데 감지등이 한 층씩 현관까지 켜진다. 천禧 몽핵과 CCTV 이상 탐지를 결합한 중국식 심리 호러. 8대의 카메라, 100여 개의 이상, 7개 장, 3가지 결말."},
+    {t:"妈，这个杀马特号是你？！",d:"老妈让你开 2008 年的老电脑拷证件照，叮嘱「其他文件夹莫乱翻」。一开机却自动弹出尘封 18 年的 QQ 2008，网名「★葬爱·冷血小妖精★」，连老爸都私聊发来红包：「莫发家族群！爸再加两块！」",img:"1798165208777-27eab5f304278cbc-480.webp",url:"https://qiandao.com/spu?id=1081614787890125672",page:"ma-zhe-ge-sha-ma-te-hao-shi-ni",tag:"NEW",time:"30-60分钟",lv:"入门",plays:"755",score:"4.7",te:"Mom, Is This Your Emo Account?!",de:"Mom asks you to boot up the 2008 family PC to copy an old ID photo, warning you not to touch any other folder. Instead, an 18-year-old QQ 2008 launches itself under the name '★Zang'ai · Cold-Hearted Little Fairy★' — and even Dad sends a hush-money red packet: 'Don't post it in the family chat! I'll add two more.'",tt:"媽，這個殺馬特號是你？！",dt:"老媽讓你開 2008 年的老電腦拷證件照，叮囑「其他文件夾莫亂翻」。一開機卻自動彈出塵封 18 年的 QQ 2008，網名「★葬愛·冷血小妖精★」，連老爸都私聊發來紅包：「莫發家族群！爸再加兩塊！」",tj:"ママ、これがあなたの昔のQQアカウント？！",dj:"母に2008年の古いパソコンで証明写真をコピーするよう頼まれ、「他のフォルダは勝手に開くな」と念を押される。ところが起動すると18年放置されたQQ 2008が自動で立ち上がり、ハンドルネームは「★葬愛・冷血小妖精★」。父からまで「家族グループに送るな！父ちゃんがさらに2塊出す！」と赤い封筒が届く。",tk:"엄마, 이 샤마터 계정 네 거야?!",dk:"엄마가 2008년도 낡은 컴퓨터로 증명사진을 옮겨 달라며 «다른 폴더는 함부로 열지 마라»고 당부한다. 그런데 켜자마자 18년간 잠들어 있던 QQ 2008이 자동으로 뜬다. 닉네임은 «★장애·냉혈소요정★». 아빠까지 «가족방에 올리지 마! 아빠가 두 장 더 보태줄게!»라며 돈봉투를 보낸다."},
+    {t:"归海零点",d:"寻亲论坛的求助帖连同备份被删，删帖前 36 分钟你用这台电脑看过它。2002 年拆迁工人从旧诊所墙缝挖出一只铁盒，照片牵出一桩十五年前的旧案；离追诉期限只剩 72 小时，谁急着让照片消失？《东海档案》终章。",img:"1798541333212-deca127ba0f62e41-480.webp",url:"https://qiandao.com/spu?id=1080532271447977578",page:"gui-hai-ling-dian",tag:"",time:"1小时以上",lv:"入门",plays:"293",series:"donghai",order:3,te:"Return to Sea, Zero Hour",de:"A missing-person forum post and its backup are deleted — 36 minutes after you viewed it on this computer. In the summer of 2002 a demolition worker found an iron box in a clinic wall; the photo points to a fifteen-year-old case. With 72 hours left before the statute of limitations expires, someone wants that image gone. Final chapter of the Donghai Archives.",tt:"歸海零點",dt:"尋親論壇的求助帖連同備份被刪，刪帖前 36 分鐘你用這臺電腦看過它。2002 年拆遷工人從舊診所牆縫挖出一隻鐵盒，照片牽出一樁十五年前的舊案；離追訴期限只剩 72 小時，誰急著讓照片消失？《東海檔案》終章。",tj:"帰海零時",dj:"行方不明者フォーラムの助け求め投稿がバックアップごと削除された。削除の36分前、あなたはこのパソコンでそれを見ていた。2002年夏、取り壊し工事の作業員が旧診療所の壁の隙間から鉄の箱を見つけた。その写真は十五年前の事件へとつながる。時効まであと72時間、誰が写真を消したがっているのか？『東海档案』最終章。",tk:"귀해 영시",dk:"실종자 포럼의 도움 요청 글이 백업까지 삭제됐다. 삭제 36분 전, 당신은 이 컴퓨터로 그 글을 봤다. 2002년 여름 철거 인부가 낡은 진료소 벽 틈에서 쇠 상자를 캐냈다. 그 사진은 15년 전 사건으로 이어진다. 공소시효까지 72시간, 누가 사진을 지우려 하는가? «동해 기록» 최종장."},
+    {t:"济世大厦",d:"坠楼者的工牌刷开了 17 楼会议室的门，可谁看见他本人进去？1997 年东海市，你在《东海日报》值夜班，失联三年的前辈老姜寄来一只装着机房硬盘的纸箱。明早六点资料室就要查封，趁电话线还通着，拨进大厦电脑调出货梯记录与旧账。《东海档案》第二部。",img:"1798541286669-c0f6153f6c77c277-480.webp",url:"https://qiandao.com/spu?id=1079824309440014925",page:"ji-shi-da-sha",tag:"",time:"1小时以上",lv:"入门",plays:"725",score:"4.1",series:"donghai",order:2,te:"Jishi Building",de:"A fallen man's badge opens the 17th-floor conference room — yet nobody saw him enter. Donghai, 1997: on the night shift at the Donghai Daily, you receive a box from your mentor Lao Jiang, missing for three years, holding a hard drive pulled from the building's server room. The archive is sealed at 6 a.m. Dial into the building's computer before the line goes dead. Book two of the Donghai Archives.",tt:"濟世大廈",dt:"墜樓者的工牌刷開了 17 樓會議室的門，可誰看見他本人進去？1997 年東海市，你在《東海日報》值夜班，失聯三年的前輩老薑寄來一隻裝著機房硬盤的紙箱。明早六點資料室就要查封，趁電話線還通著，撥進大廈電腦調出貨梯記錄與舊賬。《東海檔案》第二部。",tj:"済世ビル",dj:"転落死した男の社員証が17階の会議室のドアを開いた。だが、誰が本人の入室を見たというのか？1997年、東海市。あなたは『東海日報』の夜勤記者だ。失踪して三年になる先輩・老姜から、サーバー室のハードディスクが入った段ボールが届く。翌朝6時に資料室は封鎖される。電話回線が生きているうちにビルのコンピュータへダイヤルし、貨物エレベーターの記録と古い帳簿を調べろ。『東海档案』第二部。",tk:"제세 빌딩",dk:"추락한 남자의 사원증이 17층 회의실 문을 열었다. 그런데 그가 들어가는 걸 본 사람은 아무도 없다? 1997년 동해시, 당신은 «동해일보» 야간 근무자다. 3년째 연락이 끊긴 선배 노장이 서버실 하드디스크가 든 상자를 보냈다. 내일 오전 6시 자료실이 폐쇄된다. 전화선이 살아 있는 동안 빌딩 컴퓨터에 접속해 화물 엘리베이터 기록과 옛 장부를 확인하라. «동해 기록» 제2부."},
+    {t:"五海旧案",d:"食堂夹层里发现 32 具遗体，那张 33 人合影上被涂黑的人是谁？1987 年五海工艺厂，报纸断言「集体轻生」。七年后你接手记者老姜的工位，放大照片、翻旧剪报、把一张张脸和花名册对起来——谁没出现在报道里？《东海档案》第一部。",img:"1798541222709-58180b67a8a3efc7-480.webp",url:"https://qiandao.com/game-spu?id=1078966497096824721",page:"wu-hai-jiu-an",tag:"",time:"1小时以上",lv:"入门",plays:"1,798",score:"4.5",series:"donghai",order:1,te:"The Wuhai Case",de:"Thirty-two bodies are found in the canteen mezzanine. Who is the blacked-out face in the 33-person group photo? In 1987 at the Wuhai Craft Factory, the papers called it a mass suicide. Seven years later you inherit reporter Lao Jiang's desk: enlarge the photo, dig up old clippings, match every face against the roster. Who was left out of the report? First installment of the Donghai Archives.",tt:"五海舊案",dt:"食堂夾層裡發現 32 具遺體，那張 33 人合影上被塗黑的人是誰？1987 年五海工藝廠，報紙斷言「集體輕生」。七年後你接手記者老薑的工位，放大照片、翻舊剪報、把一張張臉和花名冊對起來——誰沒出現在報導裡？《東海檔案》第一部。",tj:"五海旧事件",dj:"食堂の天井裏から32体の遺体が見つかった。33人の集合写真で黒く塗りつぶされた人物は誰だ？1987年、五海工芸工場。新聞は「集団自殺」と断じた。七年後、あなたは記者・老姜の机を引き継ぐ。写真を拡大し、古い記事をめくり、顔を名簿と照合していく——報道に載らなかったのは誰か？『東海档案』三部作第一部。",tk:"오해 옛 사건",dk:"식당 천장 다락에서 32구의 시신이 발견됐다. 33명 단체사진에서 검게 지워진 사람은 누구인가? 1987년 오해 공예공장, 신문은 «집단 자살»이라 단정했다. 7년 뒤 당신은 기자 노장의 자리를 물려받는다. 사진을 확대하고 오래된 신문을 뒤져 얼굴과 명부를 대조한다——보도에 빠진 이는 누구인가? «동해 기록» 3부작 제1부."},
+    {t:"启明书院",d:"2016 年冬，四川小城沱阳的名校「启明书院」突然被贴封条。从一封凌晨匿名长文开始，划词检索、翻贴吧天涯旧帖、用网页时光机比对合影裁剪痕、从酒店差评里拼出密码，把人物身份一条条钉上软木板。约 2 小时通关的档案检索与社会派悬疑。",img:"1796970700868-1f8089782bd90003-480.webp",url:"https://qimingshuyuan.pages.dev/",page:"qi-ming-shu-yuan",tag:"",time:"1小时以上",lv:"入门",plays:"2,833",score:"4.6",te:"Qiming Academy",de:"In the winter of 2016, the prestigious Qiming Academy in the fictional Sichuan town of Tuoyang is abruptly sealed. Starting from an anonymous essay posted at dawn, search keywords, dig through old Tieba and Tianya threads, compare cropped group photos in the Wayback Machine, and piece a password together from hotel reviews — pinning every identity to your corkboard. A two-hour archival mystery.",tt:"啟明書院",dt:"2016 年冬，四川小城沱陽的名校「啟明書院」突然被貼封條。從一封凌晨匿名長文開始，劃詞檢索、翻貼吧天涯舊帖、用網頁時光機比對合影裁剪痕、從酒店差評裡拼出密碼，把人物身份一條條釘上軟木板。約 2 小時通關的檔案檢索與社會派懸疑。",tj:"啓明書院",dj:"2016年冬、四川省の小さな町・沱陽の名門「啓明書院」が突然封鎖された。未明に投稿された匿名の長文から始まり、キーワード検索、古い掲示板、ウェイバックマシンでの集合写真の比較、ホテルへの悪評からパスワードを組み立て、人物の身元を一人ずつコルクボードに釘で打ち込む。約2時間でクリアできる資料検索・社会派ミステリー。",tk:"계명 서원",dk:"2016년 겨울, 쓰촨의 작은 도시 탁양의 명문 «계명 서원»이 갑자기 봉인됐다. 새벽에 올라온 익명의 장문부터 시작해 키워드 검색, 옛 게시판, 웨이백 머신으로 단체사진 재단 흔적을 비교하고 호텔 후기에서 암호를 맞춰 인물의 신분을 하나씩 코르크보드에 못 박는다. 약 2시간 소요되는 기록 검색·사회파 미스터리."},
+    {t:"堂单无名",d:"1995 年闰八月，黑松沟林场老宅院门红绳被割断、铜铃黑猫失踪；同月北京 375 路末班车失联、上海高架钻头连断、成都府南河拾获半块手写红布——四桩异闻，同一个月脉。你打开一台停留在 2004 年平安夜的浏览器镜像，三重结局、两幕反转。",img:"1796873949382-c96ba260538c414c-480.webp",url:"https://tangdanwuming.pages.dev/",page:"tang-dan-wu-ming",tag:"",time:"1小时以上",lv:"普通",plays:"691",score:"4.6",te:"The Nameless Spirit Tablet",de:"In the leap eighth month of 1995, the red cord at the Lin family courtyard in Heisonggou is cut and a bell-wearing black cat vanishes. That same month, Beijing's last bus 375 disappears, drill bits snap on Shanghai's elevated road, and half a handwritten red cloth turns up under Chengdu's Funan River — four strange tales, one shared current. You open a browser mirror frozen on Christmas Eve 2004. Three endings, two twists.",tt:"堂單無名",dt:"1995 年閏八月，黑松溝林場老宅院門紅繩被割斷、銅鈴黑貓失蹤；同月北京 375 路末班車失聯、上海高架鑽頭連斷、成都府南河拾獲半塊手寫紅布——四樁異聞，同一個月脈。你打開一臺停留在 2004 年平安夜的瀏覽器鏡像，三重結局、兩幕反轉。",tj:"名のない堂単",dj:"1995年閏八月、黒松溝林場の古宅の門の赤い紐が切られ、銅の鈴をつけた黒猫が消えた。同じ月、北京375路の最終バスが行方不明になり、上海の高架でドリルが連続して折れ、成都の府南河で手書きの赤い布の半分が見つかる——四つの怪談、同じ月の脈動。あなたは2004年12月24日で止まったブラウザのミラーを開く。三つの結末、二つの反転。",tk:"이름 없는 당단",dk:"1995년 윤팔월, 흑송구 임장 노택의 대문 붉은 끈이 끊어지고 방울을 단 검은 고양이가 사라졌다. 같은 달 베이징 375번 막차가 실종되고, 상하이 고가도로에서 드릴이 연달아 부러지며, 청두 푸난강에서 손글씨 붉은 천 조각이 발견된다——네 가지 괴담, 하나의 달맥. 당신은 2004년 12월 24일에 멈춘 브라우저 미러를 연다. 세 가지 결말, 두 번의 반전."},
+    {t:"经多方核实，该地名不存在",d:"九鼎智算二期工地挖出一口老井，井底骸骨戴着 2006 年的警用表带，而地图上那个乡镇只剩一行字：「经多方核实，该地名不存在。」从一则晚报出发，翻出能拨回 1999 年的网页时光机——九个年代、38 个网页、3 大正式结局。",img:"1796347941680-57ff75a75286ca95-480.webp",url:"https://sandaokan.pages.dev/",page:"san-dao-kan",tag:"含惊吓",time:"1小时以上",lv:"普通",plays:"3,498",score:"4.6",te:"After Verification, This Place Name Does Not Exist",de:"An old well uncovered at the Jiuding Computing construction site holds a skeleton wearing a 2006 police watch strap. On the map, that township is reduced to one line: 'After verification, this place name does not exist.' Starting from an evening paper, you open a web time machine dialing back to 1999 — nine eras, 38 pages, three endings.",tt:"經多方核實，該地名不存在",dt:"九鼎智算二期工地挖出一口老井，井底骸骨戴著 2006 年的警用錶帶，而地圖上那個鄉鎮只剩一行字：「經多方核實，該地名不存在。」從一則晚報出發，翻出能撥回 1999 年的網頁時光機——九個年代、38 個網頁、3 大正式結局。",tj:"関係当局の確認の結果、当該地名は存在しません",dj:"九鼎智算第二期工事の現場で古い井戸が掘り当てられ、底の遺骨は2006年の警察腕時計を着けていた。だが地図上、その町には「関係当局の確認の結果、当該地名は存在しません」の一行だけが残る。夕刊の記事から、1999年まで巻き戻せるウェブタイムマシンを開け——九つの年代、38のページ、3つの結末。",tk:"관계 당국 확인 결과, 해당 지명은 존재하지 않습니다",dk:"구정 지능컴퓨팅 2기 공사장에서 낡은 우물이 파이고, 바닥의 유골은 2006년 경찰 손목시계를 차고 있었다. 그러나 지도에는 «관계 당국 확인 결과, 해당 지명은 존재하지 않습니다»라는 한 줄만 남아 있다. 석간신문 기사에서 출발해 1999년으로 되감기는 웹 타임머신을 열어라——9개 시대, 38개 페이지, 3가지 결말."},
+    {t:"葬爱家族档案室",d:"2026 年 11 月，你的邮箱里突然收到一封来自 2009 年 7 月 15 日的预约定时邮件。发件人是十七年前不告而别的女孩苏小满。在旧服务器彻底清空前的最后 72 小时，你在老友挂载的「飞扬网吧」里追查她的下落。",img:"1795755929244-bade9ea6c8b1a3e6-480.webp",url:"https://zangai2008.pages.dev/",page:"zang-ai-jia-zu-dang-an-shi",tag:"NEW",time:"30-60分钟",lv:"入门",plays:"2,983",score:"4.5",te:"Zang’ai Family Archives",de:"In November 2026, an email scheduled for delivery arrives from July 15, 2009. The sender is Su Xiaoman, the girl who left without a word seventeen years ago. In the final 72 hours before the old server is wiped, you follow her trail through the “Feiyang Internet Cafe” mounted by an old friend.",tt:"葬愛家族檔案室",dt:"2026 年 11 月，你的郵箱裡突然收到一封來自 2009 年 7 月 15 日的預約定時郵件。發件人是十七年前不告而別的女孩蘇小滿。在舊服務器徹底清空前的最後 72 小時，你在老友掛載的「飛揚網吧」裡追查她的下落。",tj:"葬愛家族アーカイブ室",dj:"2026年11月、メールボックスに2009年7月15日付の予約送信メールが届いた。差出人は十七年前に音もなく消えた少女・蘇小満だ。古いサーバーが完全に消去される前の最後の72時間、あなたは旧友がホストしている「飛揚ネットカフェ」で彼女の行方を追う。",tk:"장애 가족 기록실",dk:"2026년 11월, 메일함에 2009년 7월 15일자 예약 발송 메일이 도착했다. 보낸 이는 17년 전 아무 말 없이 사라진 소녀 소소만이다. 낡은 서버가 완전히 지워지기 전 마지막 72시간, 당신은 옛 친구가 호스팅하는 «비양 PC방»에서 그녀의 행적을 쫓는다."},
+    {t:"大佛麦克斯",d:"《大佛普罗》同世界观终作。2016年10月25日清晨，雁江镇老荒滩上那座烂尾仅18米的绿网假佛在暴雨夜突然亮灯转头，江雾里响起三声钟鸣。天亮后板房出现带血老人遗体，瘸腿更夫连夜失踪。",img:"1795751535695-e5c33f87e506fb7b-480.webp",url:"https://dafo-max.pages.dev/",page:"da-fo-mai-ke-si",tag:"NEW",time:"30-60分钟",lv:"入门",plays:"1,517",score:"4.4",series:"dafo",order:3,te:"Dafu Max",de:"The final chapter in the Dafu Puluo universe. On the morning of October 25, 2016, the 18-meter unfinished fake Buddha wrapped in green netting on Yancheng Town’s old wasteland suddenly lit up and turned its head during a rainstorm, as three bell tolls rang through the river fog. By dawn, a bloodied elderly body was found in a prefab cabin and the limping night watchman had vanished.",tt:"大佛麥克斯",dt:"《大佛普羅》同世界觀終作。2016年10月25日清晨，雁江鎮老荒灘上那座爛尾僅18米的綠網假佛在暴雨夜突然亮燈轉頭，江霧裡響起三聲鐘鳴。天亮後板房出現帶血老人遺體，瘸腿更夫連夜失蹤。",tj:"大仏マックス",dj:"『大仏普羅』と同じ世界観の最終作。2016年10月25日未明、雁江鎮の荒れ地に残された高さ18メートルの未完成の偽大仏が、暴雨の夜に突然灯りをともして首を回し、川霧の中で三度の鐘が鳴った。夜明けには仮設小屋で血を浴びた老人の遺体が見つかり、足を引きずる夜回り男が姿を消した。",tk:"대불 맥스",dk:"«대불 보라»와 같은 세계관의 최종작. 2016년 10월 25일 새벽, 안강진 황무지에 남은 높이 18미터의 미완성 가짜 불상이 폭우 속에서 갑자기 불을 밝히고 고개를 돌렸다. 강 안개 속에서 종소리가 세 번 울렸다. 동이 트자 판자집에서 피묻은 노인의 시신이 발견되고, 절뚝이는 야간 순찰인이 사라졌다."},
+    {t:"大佛乌卓",d:"《大佛普罗》同世界观续作，独立可玩。2006 年夏，雁江镇民间科幻杂志《天外通讯》主编老唐与助理夜探「乌卓灵窟」后双双失联。你接手编辑部旧电脑，在废弃频道的脉冲、开光金佛与万人顶铝锅中寻找线索。",img:"1795751657379-808bf3b5bad2cd21-480.webp",url:"https://dafo-ultra.pages.dev/",page:"da-fo-wu-zhuo",tag:"",time:"30-60分钟",lv:"入门",plays:"1,551",series:"dafo",order:2,te:"Dafu Ultra",de:"A standalone sequel set in the Dafu Puluo universe. In the summer of 2006, Old Tang, editor of Yancheng’s amateur sci-fi magazine “Extraterrestrial Newsletter”, and his assistant went missing after a night visit to the “Wuzhuo Spirit Cave”. You take over the editorial office’s old computer, searching for clues in pulses on abandoned channels, a consecrated golden Buddha and a crowd holding aluminum pots.",tt:"大佛烏卓",dt:"《大佛普羅》同世界觀續作，獨立可玩。2006 年夏，雁江鎮民間科幻雜誌《天外通訊》主編老唐與助理夜探「烏卓靈窟」後雙雙失聯。你接手編輯部舊電腦，在廢棄頻道的脈衝、開光金佛與萬人頂鋁鍋中尋找線索。",tj:"大仏烏卓",dj:"『大仏普羅』と同じ世界観の続編で、単独で遊べる。2006年夏、雁江鎮のアマチュアSF誌『天外通訊』の編集長・老唐と助手が「烏卓霊窟」を夜訪したまま消息を絶った。あなたは編集部の古いパソコンを受け継ぎ、廃チャンネルのパルス、開光された金仏、万人がアルミ鍋を掲げる記録から手がかりを探す。",tk:"대불 오탁",dk:"«대불 보라» 세계관의 속편으로 단독 플레이 가능. 2006년 여름, 안강진 아마추어 SF 잡지 «천외통신»의 편집장 노당과 조수가 «오탁령굴»을 밤에 찾았다가 함께 실종됐다. 당신은 편집부의 낡은 컴퓨터를 넘겨받아 폐기 채널의 펄스, 개광된 금불, 만 명이 알루미늄 냄비를 드는 기록에서 단서를 찾는다."},
+    {t:"大佛普罗",d:"1996年10月25日，雁江镇空心巨佛在浓雾中落成。前一夜江岸降下罕见的鱼雨，大典当天佛眼仍被朱红长布蒙住。",img:"1795106073372-2c353af351b60d6e-480.webp",url:"https://lumi.66rpg.com/works/4xxea1boc6io",page:"da-fo-pu-luo",tag:"热门",time:"30-60分钟",lv:"入门",plays:"6,320",series:"dafo",order:1,te:"Dafu Puluo",de:"On October 25, 1996, the hollow giant Buddha in Yancheng Town was unveiled in heavy fog. The night before, a rare rain of fish fell on the riverbank; on the ceremony day the Buddha’s eyes were still covered by a long vermilion cloth.",tt:"大佛普羅",dt:"1996年10月25日，雁江鎮空心巨佛在濃霧中落成。前一夜江岸降下罕見的魚雨，大典當天佛眼仍被硃紅長布矇住。",tj:"大仏普羅",dj:"1996年10月25日、雁江鎮の巨大な空洞の仏像が濃霧の中で落成した。前の夜、川辺に例外的な「魚の雨」が降り、式典の日も仏の目は朱色の長い布で覆われたままだった。",tk:"대불 보라",dk:"1996년 10월 25일, 안강진의 속이 빈 거대 불상이 짙은 안개 속에서 완공됐다. 전날 밤 강둑에 드물게 «물고기 비»가 내렸고, 준공식 당일에도 불의 눈은 주홍색 긴 천으로 덮여 있었다."},
+    {t:"逃离电梯",d:"第一人称密室解谜／规则怪谈。观察轿厢、收集并使用物品，在互相矛盾的信息中推断逃生路线。灯光再次亮起时，电梯里可能已经不一样了。",img:"1794453344506-9a7dbf20c73d136d-480.webp",url:"https://elevator-escape.pages.dev/",page:"tao-li-dian-ti",tag:"",time:"30-60分钟",lv:"入门",plays:"1,297",te:"Elevator Escape",de:"First-person escape-room puzzle / rule-based horror. Observe the cabin, collect and use items, and infer an escape route from contradictory clues. When the lights come back on, the elevator may not be the same.",tt:"逃離電梯",dt:"第一人稱密室解謎／規則怪談。觀察轎廂、收集並使用物品，在互相矛盾的信息中推斷逃生路線。燈光再次亮起時，電梯裡可能已經不一樣了。",tj:"エレベーター脱出",dj:"一人称の脱出パズル／ルール怪談。車内を観察し、物品を集めて使い、矛盾する手がかりから脱出経路を推理する。灯りが再び点いたとき、エレベーターはもう同じではないかもしれない。",tk:"엘리베이터 탈출",dk:"1인칭 밀실 퍼즐 / 룰 괴담. 객실을 관찰하고 물건을 모아 사용하며 모순된 단서로 탈출 경로를 추론한다. 불이 다시 켜졌을 때 엘리베이터는 더 이상 예전과 같지 않을지도 모른다."},
+    {t:"雁城动物园",d:"傍晚六点闭园，官网写着园内剩余访客 0 人。但你手里还攥着今天下午入园领的 071 号通行牌，网页上你的离园记录是空的。",img:"1793257350017-2e7b9e791c776fd7-480.webp",url:"https://yczoo.pages.dev/",page:"yan-cheng-dong-wu-yuan",tag:"",time:"30-60分钟",lv:"入门",plays:"2,291",te:"Yancheng Zoo",de:"The zoo closes at six. Its website says zero visitors remain. But you still hold ticket number 071 from this afternoon, and your exit record is blank.",tt:"雁城動物園",dt:"傍晚六點閉園，官網寫著園內剩餘訪客 0 人。但你手裡還攥著今天下午入園領的 071 號通行牌，網頁上你的離園記錄是空的。",tj:"雁城動物園",dj:"夕六時に閉園、公式サイトには「園内残留来場者 0名」とある。なのに手元には今日午後に受け取った071番の入場券が残り、Web上の退園記録は空欄のままだ。",tk:"안성 동물원",dk:"오후 6시 폐원, 공식 사이트에는 «원내 잔류 방문객 0명»이라 적혀 있다. 그런데 손엔 오늘 오후에 받은 071번 입장 표가 남아 있고, 웹상의 퇴원 기록은 비어 있다."},
+    {t:"泰迪熊",d:"妹妹失踪后的第七天，她的泰迪熊还坐在房间里。打着手电找线索，陪它玩捉迷藏，拆开它的缝线——它的眼睛，好像在看着你。",img:"1792074434582-9bb088b08750d01a-480.webp",url:"https://teddyteddy.pages.dev/",page:"tai-di-xiong",tag:"含惊吓",time:"10-30分钟",lv:"入门",plays:"1,153",te:"Teddy Bear",de:"Seven days after his sister disappeared, her teddy bear still sits in the room. Search with a flashlight, play hide-and-seek, unpick its stitches — its eyes seem to be watching you.",tt:"泰迪熊",dt:"妹妹失蹤後的第七天，她的泰迪熊還坐在房間裡。打著手電找線索，陪它玩捉迷藏，拆開它的縫線——它的眼睛，好像在看著你。",tj:"テディベア",dj:"妹が失踪して七日目、彼女のテディベアはまだ部屋に座っている。懐中電灯で手がかりを探し、かくれんぼをし、縫い目をほどく——その目は、あなたを見つめているようだ。",tk:"테디베어",dk:"여동생이 실종된 지 일곱 째 날, 그녀의 테디베어는 여전히 방에 앉아 있다. 손전등으로 단서를 찾고, 숨바꼭질을 하고, 바느질을 뜯어본다——그 눈이 당신을 보고 있는 듯하다."},
+    {t:"黄昏馆事件簿",d:"本格推理视觉游戏。暴雨夜，悬崖上的黄昏馆。馆主死在上锁的书房里：红茶有毒，唯一的钥匙就在他手边，窗外钟楼在 21:00 只敲了半声。",img:"1791876753295-662f736d9c137265-480.webp",url:"https://duskhouse-casefiles.pages.dev/",page:"huang-hun-guan-shi-jian-bo",tag:"",time:"30-60分钟",lv:"普通",plays:"555",te:"Dusk House Casefiles",de:"A classic whodunit. A stormy night at a cliffside manor. The owner is found dead in a locked study: the tea was poisoned, the only key lay at his hand, and the tower bell struck only half past nine.",tt:"黃昏館事件簿",dt:"本格推理視覺遊戲。暴雨夜，懸崖上的黃昏館。館主死在上鎖的書房裡：紅茶有毒，唯一的鑰匙就在他手邊，窗外鐘樓在 21:00 只敲了半聲。",tj:"黄昏館事件簿",dj:"本格推理ビジュアルゲーム。嵐の夜、崖の上の黄昏館。館主は施錠された書斎で死んでいた。紅茶には毒、唯一の鍵は本人の手元にあり、窓の外の時計台は21時に「半分だけ」鳴った。",tk:"황혼관 사건록",dk:"본격 추리 비주얼 게임. 폭우가 쏟아지는 밤, 절벽 위의 황혼관. 관주는 잠긴 서재에서 숨진 채 발견됐다. 홍차에는 독이 있고, 유일한 열쇠는 그의 곁에 있으며, 창밖 종탑은 21시에 «반 번만» 울렸다."},
+    {t:"还灯",d:"2024年7月，沈星前往西南山区的「雾岭旧站」寻访一条在地图上被抹除的旧道。数日后她音讯全无。一台旧电脑，一个失踪的朋友。",img:"1793245919494-cbda4c3f6d8b1dbb-480.webp",url:"https://huandeng.pages.dev/",page:"wu-ling-jiu-zhan",tag:"含惊吓",time:"1小时以上",lv:"困难",plays:"283",pcOnly:true,te:"Return the Light",de:"In July 2024, Shen Xing travels to the mountains to visit a route erased from the map. Days later she goes silent. An old computer, a missing friend.",tt:"還燈",dt:"2024年7月，沈星前往西南山區的「霧嶺舊站」尋訪一條在地圖上被抹除的舊道。數日後她音訊全無。一臺舊電腦，一個失蹤的朋友。",tj:"灯りを返す",dj:"2024年7月、沈星は地図から消された旧道を訪ねて西南山間の「霧嶺旧駅」へ向かった。数日後、連絡が途絶える。古いパソコン一台、行方不明の友人一人。",tk:"불빛을 돌려주다",dk:"2024년 7월, 심싱은 지도에서 지워진 옛길을 찾아 서남 산간의 «무령구역»으로 향했다. 며칠 뒤 연락이 끊겼다. 낡은 컴퓨터 한 대, 사라진 친구 한 명."},
+    {t:"寻呼1996：案外之声",d:"以1996年寻呼通信为核心的独立案件集。通过档案、证物与跨时空寻呼，帮助周为民在有限时间内作出判断；四宗案卷可独立游玩。",img:"1789967785478-04bcf357edce26a3-480.webp",url:"https://echo-puzzle-archives.pages.dev/",page:"xun-hu-1996-an-wai-zhi-sheng",tag:"",time:"1小时以上",lv:"入门",plays:"707",series:"pager",order:4,te:"Pager 1996: Voices Beyond the Case",de:"A standalone case collection built around 1996 pager communication. Through archives, evidence and cross-time pages, help Zhou Weimin decide in time. Four cases can be played independently.",tt:"尋呼1996：案外之聲",dt:"以1996年尋呼通信為核心的獨立案件集。通過檔案、證物與跨時空尋呼，幫助周為民在有限時間內作出判斷；四宗案卷可獨立遊玩。",tj:"ポケベル1996：事件外の声",dj:"1996年のポケベル通信を軸にした独立事件集。資料、証拠、時を越えた呼び出しをたどり、周為民が限られた時間内に判断を下せるよう手助けする。四つの事件はそれぞれ単独で遊べる。",tk:"호출기 1996: 사건 밖의 목소리",dk:"1996년 호출기 통신을 중심으로 한 독립 사건 모음. 기록, 증거, 시공을 넘나드는 호출을 따라 주위민이 한정된 시간 안에 판단을 내리도록 돕는다. 네 건의 사건은 각각 단독으로 플레이할 수 있다."},
+    {t:"雁城南站",d:"故事从一宗二十九年前的失踪案开始。旧案因施工现场的一次发现被重新翻出，同一晚铁路系统里又出现了一条来历不明的运行记录。",img:"1789815937434-35838968eac7101d-480.webp",url:"https://yanchengnan.pages.dev/",page:"yan-cheng-nan-zhan",tag:"",time:"1小时以上",lv:"普通",plays:"783",te:"Yancheng South Station",de:"It begins with a disappearance twenty-nine years ago. A discovery at a construction site reopens the old case, and that same night an untraceable record appears in the railway system.",tt:"雁城南站",dt:"故事從一宗二十九年前的失蹤案開始。舊案因施工現場的一次發現被重新翻出，同一晚鐵路系統裡又出現了一條來歷不明的運行記錄。",tj:"雁城南駅",dj:"物語は二十九年前の失踪事件から始まる。工事現場での発見が古い事件を掘り起こし、同じ夜、鉄道システムに出所不明の運行記録が現れた。",tk:"안성 남역",dk:"이야기는 29년 전 실종 사건에서 시작된다. 공사장 발견으로 옛 사건이 다시 꺼내지고, 같은 밤 철도 시스템에 출처 불명의 운행 기록이 나타난다."},
+    {t:"午夜频率",d:"零点整，收音机自己开机。30 分钟真实倒计时，解开六个电台谜题，说出一句真话——然后选择走，还是不走。",img:"1789304740819-800c9e6191dbe768-480.webp",url:"https://midnight-fm.pages.dev/",page:"wu-ye-pin-lv-2",tag:"含惊吓",time:"30-60分钟",lv:"入门",plays:"1,708",te:"Midnight Frequency",de:"At midnight the radio switches itself on. A real 30-minute countdown, six radio puzzles, one truth to speak — then choose: leave, or stay.",tt:"午夜頻率",dt:"零點整，收音機自己開機。30 分鐘真實倒計時，解開六個電臺謎題，說出一句真話——然後選擇走，還是不走。",tj:"午夜の周波数",dj:"零時ちょうど、ラジオが勝手に電源を入れる。リアルタイム30分のカウントダウン、六つのラジオパズル、語るべき一つの真実——そして、帰るか、留まるかを選ぶ。",tk:"자정의 주파수",dk:"정각 0시, 라디오가 스스로 켜진다. 실시간 30분 카운트다운, 여섯 개의 라디오 퍼즐, 말해야 할 단 하나의 진실——그리고 떠날지, 머물지를 선택한다."},
+    {t:"LUMEN · 归一",d:"你收到了失踪好友苏晚的手机。锁屏上留着两条通知：一条来自叫「归一」的系统，一条是苏晚的留言——「别点开那个圆」。",img:"1789115137205-80eee605d9d7b94c-480.webp",url:"https://lumen-guiyi.pages.dev/",page:"lumen-gui-yi",tag:"含惊吓",time:"30-60分钟",lv:"普通",plays:"780",te:"LUMEN · Convergence",de:"You receive the phone of your missing friend Su Wan. Two notifications on the lock screen: one from a system called “Convergence”, one from Su Wan — “Don’t open that circle.”",tt:"LUMEN · 歸一",dt:"你收到了失蹤好友蘇晚的手機。鎖屏上留著兩條通知：一條來自叫「歸一」的系統，一條是蘇晚的留言——「別點開那個圓」。",tj:"LUMEN · 帰一",dj:"行方不明の親友・蘇晩のスマートフォンが届いた。ロック画面には二つの通知。「帰一」というシステムからのものと、蘇晩からの「あの円を開かないで」という一言。",tk:"LUMEN · 귀일",dk:"실종된 절친 소완의 휴대폰이 도착했다. 잠금 화면에는 두 개의 알림. «귀일»이라는 시스템의 알림과, 소완의 메모——«그 원을 열지 마»."},
+    {t:"福尔摩斯在21世纪",d:"以现代数字犯罪为主题的单人叙事推理网页游戏。证词可能不再来自人，而是智能门锁、监控录像、AI模型和一封可以被伪造的邮件。",img:"1789817367158-52be67704bfdf02b-480.webp",url:"https://sherlock-holmes-21st-century.pages.dev/",page:"fu-er-mo-si-zai-21-shi-ji",tag:"",time:"10-30分钟",lv:"入门",plays:"2,756",te:"Sherlock Holmes in the 21st Century",de:"A single-player narrative mystery about digital crime. Testimony may no longer come from people, but from smart locks, CCTV, AI models and an email that can be forged.",tt:"福爾摩斯在21世紀",dt:"以現代數字犯罪為主題的單人敘事推理網頁遊戲。證詞可能不再來自人，而是智能門鎖、監控錄像、AI模型和一封可以被偽造的郵件。",tj:"21世紀のシャーロック・ホームズ",dj:"現代のデジタル犯罪を扱う一人称ナラティブ推理ゲーム。証言はもはや人からではなく、スマートロック、防犯カメラ、AIモデル、そして偽造されうる一通のメールから得られるかもしれない。",tk:"21세기의 셜록 홈즈",dk:"현대 디지털 범죄를 다룬 1인칭 내러티브 추리 웹 게임. 진술은 더 이상 사람이 아니라 스마트 도어록, CCTV, AI 모델, 그리고 위조될 수 있는 한 통의 이메일에서 나올지도 모른다."},
+    {t:"地铁末班车",d:"微恐规则类怪谈。深夜 23:44，末班车进站。一台 CCTV 监控台、六个机位盯着车厢，车厢里贴着九条互相矛盾的乘车规则。",img:"1788245215421-9d1a9bf94b0b57d7-480.webp",url:"https://last-metro.pages.dev/",page:"di-tie-mo-ban-che",tag:"含惊吓",time:"10-30分钟",lv:"入门",plays:"1,394",te:"Last Metro",de:"A quiet rule-based horror. 23:44, the last train pulls in. A CCTV console, six cameras on the carriage, nine contradictory rules posted inside.",tt:"地鐵末班車",dt:"微恐規則類怪談。深夜 23:44，末班車進站。一臺 CCTV 監控臺、六個機位盯著車廂，車廂裡貼著九條互相矛盾的乘車規則。",tj:"最終電車",dj:"ほのかな恐怖のルール怪談。深夜23:44、最終列車が入線する。CCTV卓、車内を映す六台のカメラ、そして車内に貼られた互いに矛盾する九つの乗車ルール。",tk:"지하철 막차",dk:"은은한 공포의 룰 괴담. 심야 23:44, 막차가 들어온다. CCTV 콘솔, 객차를 비추는 여섯 대의 카메라, 그리고 객차 안에 붙은 서로 모순되는 아홉 조의 승차 규칙."},
+    {t:"寻呼2000",d:"寻呼系列第三部、终作。2027年的冬天，你在档案室遇见一份会呼吸的卷宗——无名女，二〇〇〇年元旦凌晨，雁城港码头。",img:"1787995356623-04adfa6de19c20a5-480.webp",url:"https://echo-puzzle3.pages.dev/",page:"xun-hu-2000",tag:"",time:"30-60分钟",lv:"入门",plays:"593",series:"pager",order:3,te:"Pager 2000",de:"The third and final installment. Winter 2027: in the archive room you find a file that breathes — an unnamed woman, New Year’s Day 2000, Yancheng harbour.",tt:"尋呼2000",dt:"尋呼系列第三部、終作。2027年的冬天，你在檔案室遇見一份會呼吸的卷宗——無名女，二〇〇〇年元旦凌晨，雁城港碼頭。",tj:"ポケベル2000",dj:"ポケベルシリーズ第三作にして最終作。2027年の冬、資料室で「呼吸をする」一件の記録を見つける——名のない女性、2000年元日未明、雁城港の埠頭。",tk:"호출기 2000",dk:"호출기 시리즈 제3부이자 최종작. 2027년 겨울, 기록실에서 «숨을 쉬는» 한 묶음의 서류를 만난다——이름 없는 여인, 2000년 신정 새벽, 안성항 부두."},
+    {t:"寻呼1998",d:"寻呼系列第二部。年底库房清点，你在市局档案室销毁间翻到一台雁城寻呼台移交的银灰色数字机——它本该在世纪之交随台消失。",img:"1787899374874-bb446bd31ea74563-480.webp",url:"https://echo-puzzle2.pages.dev/",page:"xun-hu-1998",tag:"",time:"30-60分钟",lv:"入门",plays:"751",series:"pager",order:2,te:"Pager 1998",de:"The second installment. Year-end inventory: in the destruction room you find a silver-grey pager handed over by Yancheng’s pager station — it should have vanished with the station at the turn of the century.",tt:"尋呼1998",dt:"尋呼系列第二部。年底庫房清點，你在市局檔案室銷燬間翻到一臺雁城尋呼臺移交的銀灰色數字機——它本該在世紀之交隨臺消失。",tj:"ポケベル1998",dj:"ポケベルシリーズ第二作。年末の倉庫整理で、市局資料室の焼却室から雁城ポケベル局が引き継いだ銀灰色のデジタル機を見つけた。それは世紀の変わり目に局とともに消えるはずだった。",tk:"호출기 1998",dk:"호출기 시리즈 제2부. 연말 창고 정리 중 시국 기록실 폐기실에서 안성 호출국이 넘긴 은회색 디지털 호출기를 발견했다. 그것은 세기가 바뀔 때 국과 함께 사라져야 했다."},
+    {t:"空座",d:"整理旧物时翻出十年前的高中毕业册。照片里最后一排靠窗的位置空着，像是有人被从画面里小心地剪掉了。可我明明记得那间教室。",img:"1787666176938-77ed5d00a11a9930-480.webp",url:"https://vacantseat.pages.dev/",page:"kong-zuo",tag:"",time:"30-60分钟",lv:"普通",plays:"956",te:"The Empty Seat",de:"Sorting through old things, you find a high-school yearbook from ten years ago. The window seat in the back row is empty, as if someone was carefully cut out of the picture. Yet you remember that classroom clearly.",tt:"空座",dt:"整理舊物時翻出十年前的高中畢業冊。照片裡最後一排靠窗的位置空著，像是有人被從畫面裡小心地剪掉了。可我明明記得那間教室。",tj:"空席",dj:"古い荷物を整理していたら、十年前の高校の卒業アルバムが出てきた。最後列の窓際の席が空いている。誰かが写真から丁寧に切り取られたようだ。なのに私は、あの教室をはっきり覚えている。",tk:"빈 자리",dk:"오래된 물건을 정리하다 10년 전 고등학교 졸업앨범을 꺼냈다. 맨 뒤 줄 창가 자리가 비어 있다. 누군가 사진에서 조심스레 잘려 나간 듯하다. 그런데 나는 그 교실을 분명히 기억한다."},
+    {t:"寻呼1996",d:"寻呼系列第一部。2026年深夜，办公桌抽屉里出现了一台神秘的寻呼机——另一头是 1996 年的刑警周为民。",img:"1787225216527-ebead6ff3ebf3c9f-480.webp",url:"https://echo-puzzle.pages.dev/",page:"xun-hu-1996",tag:"",time:"30-60分钟",lv:"入门",plays:"1,070",series:"pager",order:1,te:"Pager 1996",de:"The first installment. Late night 2026: a mysterious pager appears in your desk drawer — on the other end is Zhou Weimin, a detective from 1996.",tt:"尋呼1996",dt:"尋呼系列第一部。2026年深夜，辦公桌抽屜裡出現了一臺神秘的尋呼機——另一頭是 1996 年的刑警周為民。",tj:"ポケベル1996",dj:"ポケベルシリーズ第一作。2026年の深夜、机の引き出しに見知らぬポケベルが現れた——向こう側には1996年の刑事・周為民がいる。",tk:"호출기 1996",dk:"호출기 시리즈 제1부. 2026년 심야, 책상 서랍에서 낯선 호출기가 나타났다——저편에는 1996년의 형사 주위민이 있다."},
+    {t:"售后",d:"你在二手平台「闲转」上花 28 块买了一块西部数据 500G 二手硬盘。签收、拆包、插上电脑——然后它要求你输入密码。密码之后，才是开始。",img:"1787064888139-6fd572b24e63e9e9-480.webp",url:"https://aftersale-help.pages.dev/",page:"shou-hou",tag:"",time:"10-30分钟",lv:"入门",plays:"3,801",te:"After-Sale",de:"You buy a used 500GB Western Digital drive on a second-hand site for 28 yuan. Unwrap, plug it in — then it asks for a password. The password is only the beginning.",tt:"售後",dt:"你在二手平臺「閒轉」上花 28 塊買了一塊西部數據 500G 二手硬盤。簽收、拆包、插上電腦——然後它要求你輸入密碼。密碼之後，才是開始。",tj:"アフターサービス",dj:"中古サイト「閑転」で28元のウエスタンデジタル500GB HDDを買った。受け取り、開封し、PCに接続——するとパスワードを要求された。パスワードは、ただの始まりにすぎない。",tk:"애프터서비스",dk:"중고 플랫폼 «한전»에서 28위안에 웨스턴디지털 500GB 중고 하드디스크를 샀다. 수령, 개봉, PC 연결——그런데 비밀번호를 요구한다. 비밀번호는 시작일 뿐이다."},
+    {t:"四角游戏",d:"旧实验楼三层，四角游戏，四路监控，四份互相矛盾的口供。你只是偶然打开这份失效档案的访客：核对凭证、接入录像、比对记录。",img:"1786891431872-83468f7bda719132-480.webp",url:"https://four-corners-302.pages.dev/",page:"si-jiao-you-xi",tag:"含惊吓",time:"30-60分钟",lv:"普通",plays:"5,036",pcOnly:true,te:"Four Corners",de:"Third floor of an old lab, the four corners game, four cameras, four contradictory statements. You are just a visitor who happened to open this expired file: check credentials, patch into the footage, compare records.",tt:"四角遊戲",dt:"舊實驗樓三層，四角遊戲，四路監控，四份互相矛盾的口供。你只是偶然打開這份失效檔案的訪客：核對憑證、接入錄像、比對記錄。",tj:"四隅のゲーム",dj:"旧実験棟三階、四隅のゲーム、四台の監視カメラ、四つの矛盾する証言。あなたは失効した記録を偶然開いただけの訪問者だ。身分を照合し、映像に接続し、記録を突き合わせろ。",tk:"네 모서리 게임",dk:"옛 실험동 3층, 네 모서리 게임, 네 대의 CCTV, 서로 모순되는 네 개의 진술. 당신은 만료된 기록을 우연히 연 방문자일 뿐이다. 신원을 대조하고 영상에 접속해 기록을 맞춰라."},
+    {t:"未退出的夏天",d:"2014年，一名同学在校园事故后从所有人的生活中消失。十二年后，她停用的 Q 空间账号突然访问了你。调查旧空间、聊天记录、校园档案和多个伪网站。",img:"1786084101500-a3aa5b0c9f0973ad-480.webp",url:"https://weituichudexiatian.pages.dev/",page:"wei-tui-chu-de-xia-tian",tag:"热门",time:"1小时以上",lv:"普通",plays:"6,601",te:"The Summer Never Left",de:"In 2014 a classmate vanished from everyone’s life after a school accident. Twelve years later, her dormant QQ Zone account visits you. Investigate the old space, chat logs, school archives and several fake websites.",tt:"未退出的夏天",dt:"2014年，一名同學在校園事故後從所有人的生活中消失。十二年後，她停用的 Q 空間賬號突然訪問了你。調查舊空間、聊天記錄、校園檔案和多個偽網站。",tj:"ログアウトしない夏",dj:"2014年、あるクラスメートが校内事故ののち全員の生活から消えた。十二年後、停止していた彼女のQQゾーンのアカウントがあなたを訪ねてきた。古いページ、チャット履歴、学校の記録、そして複数の偽サイトを調べる。",tk:"로그아웃하지 않은 여름",dk:"2014년, 한 급우가 학교 사고 이후 모든 사람의 삶에서 사라졌다. 12년 뒤, 정지돼 있던 그녀의 QQ 존 계정이 당신을 찾아왔다. 옛 공간, 채팅 기록, 학교 기록, 그리고 여러 가짜 사이트를 조사한다."}
   ];
   var views=["home","works"];
-  var lang="zh";
-  try{lang=localStorage.getItem("bobby-site-lang")==="en"?"en":"zh";}catch(e){}
+  var LOCALE={zh:"zh-CN",zht:"zh-TW",en:"en-US",ja:"ja-JP",ko:"ko-KR"};
+  var SHORT={zh:"中文",zht:"繁中",en:"EN",ja:"日本語",ko:"한국어"};
+  var FIELDS={zh:["t","d"],zht:["tt","dt"],en:["te","de"],ja:["tj","dj"],ko:["tk","dk"]};
+  var SPOTLIGHTS=[
+    {page:"qian-xi-meng-yan",labelKey:"nowLabel",textKey:"nowText"},
+    {page:"wei-tui-chu-de-xia-tian",labelKey:"spotHotLabel",textKey:"spotHotText"},
+    {page:"ma-zhe-ge-sha-ma-te-hao-shi-ni",labelKey:"spotScoreLabel",textKey:"spotScoreText"}
+  ];
+  var lang="zh",activeFilter="all",searchQuery="",sortBy="latest",spotIdx=0,lastRandIdx=-1,worksRendered=false,lastFocusEl=null;
+  try{var saved=localStorage.getItem("bobby-site-lang");if(LOCALE[saved])lang=saved;}catch(e){}
+
+  function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+  function parsePlays(p){return p?parseInt(String(p).replace(/,/g,""),10)||0:0;}
+  function findWorkIndex(page){for(var i=0;i<WORKS.length;i++){if(WORKS[i].page===page)return i;}return 0;}
+  function getWorkText(w){var f=FIELDS[lang]||FIELDS.zh;return {title:w[f[0]]||w.t,desc:w[f[1]]||w.d};}
+  function getTagInfo(w){
+    if(w.tag==="NEW")return {key:"tagNew",cls:"t-new"};
+    if(w.tag==="含惊吓")return {key:"tagScary",cls:"t-scary"};
+    if(w.tag==="热门")return {key:"tagHot",cls:"t-hot"};
+    return null;
+  }
+  function formatMetaChips(w){
+    var chips=[];
+    if(w.time){
+      var tm=TIME_MAP[w.time]?TIME_MAP[w.time][lang]:w.time;
+      chips.push('<span class="meta-chip">'+esc(tm)+'</span>');
+    }
+    if(w.lv){
+      var lv=LV_MAP[w.lv]?LV_MAP[w.lv][lang]:w.lv;
+      chips.push('<span class="meta-chip">'+esc(lv)+'</span>');
+    }
+    if(w.score){
+      chips.push('<span class="meta-chip score">★ '+esc(w.score)+'</span>');
+    }
+    if(w.pcOnly){
+      chips.push('<span class="meta-chip pc">'+esc(D.pcOnly[lang])+'</span>');
+    }
+    return chips.join("");
+  }
 
   function setDocTitle(){
     document.title=D.siteTitle[lang];
     var meta=document.querySelector('meta[name="description"]');
     if(meta)meta.setAttribute("content",D.metaDesc[lang]);
+  }
+  function renderSpotlight(){
+    var s=SPOTLIGHTS[spotIdx]||SPOTLIGHTS[0];
+    var idx=findWorkIndex(s.page),w=WORKS[idx],wt=getWorkText(w);
+    document.getElementById("nowLabel").textContent=D[s.labelKey][lang];
+    document.getElementById("nowText").textContent=D[s.textKey][lang];
+    document.getElementById("nowIdx").textContent=(spotIdx+1)+"/"+SPOTLIGHTS.length;
+    document.getElementById("nowPlayBtn").href=w.url;
+    var thumbBtn=document.getElementById("nowThumb");
+    thumbBtn.setAttribute("data-spot-idx",String(idx));
+    thumbBtn.setAttribute("aria-label",wt.title);
+    var img=document.getElementById("nowThumbImg");
+    img.src="https://miyeji.cn/uploads/covers/thumbs/"+w.img;
+    img.alt=wt.title+" "+D.coverAlt[lang];
+  }
+  function syncHomeDynamic(){
+    var total=WORKS.length;
+    document.getElementById("navCount").textContent=total;
+    document.getElementById("skillGameCount").textContent=total+" ↗";
+    document.getElementById("clockStat").textContent=D.clockStat[lang].replace("{n}",total);
+    renderSpotlight();
   }
   function syncText(){
     document.querySelectorAll("[data-i]").forEach(function(el){
@@ -321,12 +734,30 @@ ul{margin:0;padding:0;list-style:none}
     document.querySelector('.nav[aria-label]').setAttribute("aria-label",D.navLabel[lang]);
     document.getElementById("langBtn").setAttribute("aria-label",D.langLabel[lang]);
     document.getElementById("langPanel").setAttribute("aria-label",D.langLabel[lang]);
+    var tb=document.getElementById("themeBtn");
+    tb.setAttribute("aria-label",D.themeLabel[lang]);
+    tb.setAttribute("title",D.themeLabel[lang]);
+    document.getElementById("avatar").setAttribute("alt",D.avatarAlt[lang]);
+    document.querySelector(".clock-card").setAttribute("aria-label",D.clockLabel[lang]);
+    document.getElementById("worksSearch").setAttribute("placeholder",D.searchPh[lang]);
+    document.getElementById("backTop").setAttribute("aria-label",D.backTop[lang]);
+    document.getElementById("modalClose").setAttribute("aria-label",D.closeModal[lang]);
+    syncSortBtn();
+    syncHomeDynamic();
+  }
+  function syncSortBtn(){
+    var sb=document.getElementById("sortBtn"),sl=document.getElementById("sortLabel");
+    if(!sb||!sl)return;
+    sb.setAttribute("aria-pressed",String(sortBy==="hot"));
+    sl.textContent=sortBy==="hot"?D.sortHot[lang]:D.sortLatest[lang];
   }
   function applyLang(next){
     lang=next;
-    document.documentElement.lang=next==="zh"?"zh-CN":"en";
-    syncText();renderWorks();updateClock();
-    document.getElementById("langLabel").textContent=next==="zh"?"中文":"EN";
+    document.documentElement.lang=LOCALE[next]||"zh-CN";
+    syncText();
+    if(worksRendered)renderWorks();
+    updateClock();
+    document.getElementById("langLabel").textContent=SHORT[next]||"中文";
     document.querySelectorAll("[data-lang]").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-lang")===next));});
     try{localStorage.setItem("bobby-site-lang",next);}catch(e){}
     setDocTitle();startTyping();
@@ -339,12 +770,13 @@ ul{margin:0;padding:0;list-style:none}
       a.classList.toggle("active",on);
       if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
     });
+    if(name==="works"&&!worksRendered){worksRendered=true;renderWorks();}
     if(updateHash&&location.hash!=="#"+name)location.hash=name;
     if(window.scrollTo)window.scrollTo(0,0);
   }
   function hashName(){return (location.hash||"").replace(/^#/,"");}
 
-  document.querySelectorAll(".nav a[data-view],.hero-cta").forEach(function(a){
+  document.querySelectorAll("a[data-view]").forEach(function(a){
     a.addEventListener("click",function(e){
       var n=a.getAttribute("data-view")||(a.getAttribute("href")||"").replace(/^#/,"");
       if(views.indexOf(n)>=0){e.preventDefault();showView(n,true);}
@@ -357,56 +789,233 @@ ul{margin:0;padding:0;list-style:none}
   btn.addEventListener("click",function(e){e.stopPropagation();var o=panel.classList.toggle("open");btn.setAttribute("aria-expanded",String(o));});
   document.querySelectorAll("[data-lang]").forEach(function(b){b.addEventListener("click",function(){applyLang(b.getAttribute("data-lang"));closePanel();btn.focus();});});
   document.addEventListener("click",function(e){if(!panel.contains(e.target)&&e.target!==btn)closePanel();});
-  document.addEventListener("keydown",function(e){if(e.key==="Escape")closePanel();});
+
+  // theme toggle
+  var themeBtn=document.getElementById("themeBtn");
+  function syncThemeUI(){
+    var dark=document.documentElement.getAttribute("data-theme")==="dark";
+    themeBtn.setAttribute("aria-pressed",String(dark));
+    var tc=document.querySelector('meta[name="theme-color"]');
+    if(tc)tc.setAttribute("content",dark?"#111317":"#E0E0E0");
+  }
+  themeBtn.addEventListener("click",function(){
+    var dark=document.documentElement.getAttribute("data-theme")==="dark";
+    if(dark)document.documentElement.removeAttribute("data-theme");
+    else document.documentElement.setAttribute("data-theme","dark");
+    try{localStorage.setItem("bobby-site-theme",dark?"light":"dark");}catch(e){}
+    syncThemeUI();
+  });
+  syncThemeUI();
+
+  // spotlight pager
+  document.getElementById("nowPrev").addEventListener("click",function(){
+    spotIdx=(spotIdx-1+SPOTLIGHTS.length)%SPOTLIGHTS.length;renderSpotlight();
+  });
+  document.getElementById("nowNext").addEventListener("click",function(){
+    spotIdx=(spotIdx+1)%SPOTLIGHTS.length;renderSpotlight();
+  });
+  document.getElementById("nowThumb").addEventListener("click",function(){
+    var idx=Number(this.getAttribute("data-spot-idx"));
+    if(!isNaN(idx))openModal(idx);
+  });
 
   // clock
   function updateClock(){
     var n=new Date(),h=String(n.getHours()).padStart(2,"0"),m=String(n.getMinutes()).padStart(2,"0");
     document.getElementById("clock").textContent=h+":"+m;
-    document.getElementById("date").textContent=n.toLocaleDateString(lang==="zh"?"zh-CN":"en-US",{month:"short",day:"numeric",weekday:"short"}).toUpperCase();
+    document.getElementById("date").textContent=n.toLocaleDateString(LOCALE[lang]||"zh-CN",{month:"short",day:"numeric",weekday:"short"}).toUpperCase();
   }
   setInterval(updateClock,1000);updateClock();
 
-  // typewriter (no external dependency)
+  // typewriter (keep full quote readable, gently replay on language change)
   var typeTimer=null,typeTarget=document.getElementById("typedQuote");
   function startTyping(){
     clearTimeout(typeTimer);
-    var text=D.quote[lang],i=0,phase="in";
+    var text=D.quote[lang],i=0;
+    if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      typeTarget.textContent=text;
+      return;
+    }
     typeTarget.textContent="";
     function step(){
-      if(phase==="in"){
-        i++;typeTarget.textContent=text.slice(0,i);
-        if(i>=text.length){phase="wait";typeTimer=setTimeout(step,2400);return;}
-        typeTimer=setTimeout(step,70);
-      }else{
-        i--;typeTarget.textContent=text.slice(0,i);
-        if(i<=0){phase="in";typeTimer=setTimeout(step,400);return;}
-        typeTimer=setTimeout(step,28);
-      }
+      i++;typeTarget.textContent=text.slice(0,i);
+      if(i<text.length){typeTimer=setTimeout(step,58);}
     }
-    typeTimer=setTimeout(step,320);
+    typeTimer=setTimeout(step,180);
   }
 
+  // filters & search & sort
+  function matchesFilter(w,f){
+    if(f==="new")return w.tag==="NEW";
+    if(f==="hot")return w.tag==="热门"||parsePlays(w.plays)>=2000;
+    if(f==="scary")return w.tag==="含惊吓";
+    if(f==="safe")return w.tag!=="含惊吓";
+    if(f.indexOf("series:")===0)return w.series===f.slice(7);
+    return true;
+  }
+  function renderFilters(){
+    var el=document.getElementById("worksFilters");
+    if(!el)return;
+    var defs=[
+      {id:"all",label:D.filterAll[lang]},
+      {id:"new",label:D.filterNew[lang]},
+      {id:"hot",label:D.filterHot[lang]},
+      {id:"safe",label:D.filterSafe[lang]},
+      {id:"scary",label:D.filterScary[lang]},
+      {sep:true},
+      {id:"series:donghai",label:D.seriesDonghai[lang],series:true},
+      {id:"series:dafo",label:D.seriesDafo[lang],series:true},
+      {id:"series:pager",label:D.seriesPager[lang],series:true}
+    ];
+    el.innerHTML=defs.map(function(f){
+      if(f.sep)return '<span class="filter-sep" aria-hidden="true"></span>';
+      var c=WORKS.filter(function(w){return matchesFilter(w,f.id);}).length;
+      return '<button type="button" class="filter-btn'+(f.series?' is-series':'')+'" data-filter="'+f.id+'" aria-pressed="'+String(activeFilter===f.id)+'"><span>'+esc(f.label)+'</span><span class="f-num">'+c+'</span></button>';
+    }).join("");
+    el.querySelectorAll(".filter-btn").forEach(function(b){
+      b.addEventListener("click",function(){
+        activeFilter=b.getAttribute("data-filter");
+        renderWorks();
+      });
+    });
+  }
+  document.getElementById("sortBtn").addEventListener("click",function(){
+    sortBy=sortBy==="latest"?"hot":"latest";
+    syncSortBtn();
+    renderWorks();
+  });
+
+  // modal
+  var modalEl=document.getElementById("workModal"),modalCloseBtn=document.getElementById("modalClose");
+  function openModal(idx){
+    var w=WORKS[idx];if(!w)return;
+    lastFocusEl=document.activeElement;
+    var wt=getWorkText(w),ti=getTagInfo(w);
+    var mImg=document.getElementById("modalImg");
+    mImg.src="https://miyeji.cn/uploads/covers/thumbs/"+w.img;
+    mImg.alt=wt.title+" "+D.coverAlt[lang];
+    document.getElementById("modalTitle").textContent=wt.title;
+    document.getElementById("modalTagWrap").innerHTML=ti?'<span class="tag '+ti.cls+'">'+esc(D[ti.key][lang])+'</span>':"";
+    document.getElementById("modalMeta").innerHTML=formatMetaChips(w);
+    document.getElementById("modalDesc").textContent=wt.desc;
+    document.getElementById("modalPlay").href=w.url;
+    document.getElementById("modalDetail").href="https://miyeji.cn/games/"+w.page;
+    modalEl.classList.add("open");
+    modalEl.setAttribute("aria-hidden","false");
+    document.body.classList.add("modal-open");
+    modalCloseBtn.focus();
+  }
+  function closeModal(){
+    if(!modalEl.classList.contains("open"))return;
+    modalEl.classList.remove("open");
+    modalEl.setAttribute("aria-hidden","true");
+    document.body.classList.remove("modal-open");
+    if(lastFocusEl&&lastFocusEl.focus)lastFocusEl.focus();
+  }
+  modalCloseBtn.addEventListener("click",closeModal);
+  modalEl.addEventListener("click",function(e){if(e.target===modalEl)closeModal();});
+
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"){closePanel();closeModal();}
+  });
+
+  var searchInput=document.getElementById("worksSearch"),searchClear=document.getElementById("searchClear");
+  searchInput.addEventListener("input",function(){
+    searchQuery=searchInput.value.trim();
+    searchClear.classList.toggle("show",searchQuery.length>0);
+    renderWorks();
+  });
+  searchClear.addEventListener("click",function(){
+    searchInput.value="";searchQuery="";searchClear.classList.remove("show");
+    renderWorks();searchInput.focus();
+  });
+
+  function getFilteredList(){
+    var q=searchQuery.toLowerCase(),list=[];
+    WORKS.forEach(function(w,idx){
+      if(!matchesFilter(w,activeFilter))return;
+      var wt=getWorkText(w);
+      if(q){
+        var hay=(wt.title+" "+wt.desc+" "+w.t+" "+w.d).toLowerCase();
+        if(hay.indexOf(q)<0)return;
+      }
+      list.push({w:w,idx:idx,wt:wt});
+    });
+    if(sortBy==="hot"){
+      list.sort(function(a,b){return parsePlays(b.w.plays)-parsePlays(a.w.plays);});
+    }else if(activeFilter.indexOf("series:")===0){
+      list.sort(function(a,b){return (a.w.order||99)-(b.w.order||99);});
+    }
+    return list;
+  }
+
+  document.getElementById("randBtn").addEventListener("click",function(){
+    var list=getFilteredList();
+    if(!list.length)list=WORKS.map(function(w,idx){return {w:w,idx:idx};});
+    var pool=list.length>1?list.filter(function(x){return x.idx!==lastRandIdx;}):list;
+    var pick=pool[Math.floor(Math.random()*pool.length)];
+    lastRandIdx=pick.idx;
+    openModal(pick.idx);
+  });
+
   function renderWorks(){
+    renderFilters();
     var grid=document.getElementById("worksGrid");
     if(!grid)return;
-    grid.innerHTML=WORKS.map(function(w){
-      var tagKey=w.tag?({"NEW":"tagNew","含惊吓":"tagScary","热门":"tagHot"}[w.tag]||null):null;
-      var tag=tagKey?'<span class="tag cover-tag" data-i="'+tagKey+'">'+D[tagKey][lang]+'</span>':'';
-      var title=lang==="en"?(w.te||w.t):w.t,desc=lang==="en"?(w.de||w.d):w.d;
+    var list=getFilteredList();
+    var isSeries=activeFilter.indexOf("series:")===0;
+    var sb=document.getElementById("seriesBanner");
+    if(isSeries&&sortBy!=="hot"&&list.length){
+      var sKey={donghai:"seriesDonghai",dafo:"seriesDafo",pager:"seriesPager"}[activeFilter.slice(7)];
+      sb.textContent=D.seriesTip[lang].replace("{s}",D[sKey][lang]).replace("{n}",String(list.length));
+      sb.classList.add("show");
+    }else{
+      sb.classList.remove("show");
+    }
+    document.getElementById("worksCountPill").textContent=list.length===WORKS.length?String(WORKS.length):(list.length+" / "+WORKS.length);
+    if(!list.length){
+      grid.innerHTML='<div class="empty-state"><p>'+esc(D.emptyWorks[lang])+'</p><button type="button" class="btn primary" id="resetWorksBtn">'+esc(D.clearFilter[lang])+'</button></div>';
+      var rb=document.getElementById("resetWorksBtn");
+      if(rb)rb.addEventListener("click",function(){
+        activeFilter="all";searchQuery="";searchInput.value="";searchClear.classList.remove("show");renderWorks();
+      });
+      return;
+    }
+    grid.innerHTML=list.map(function(item){
+      var w=item.w,wt=item.wt,ti=getTagInfo(w);
+      var tagHtml=ti?'<span class="tag '+ti.cls+'">'+esc(D[ti.key][lang])+'</span>':'';
+      var orderHtml=(isSeries&&w.order)?'<span class="order-badge">0'+w.order+'</span>':'';
       return '<article class="work">'+
-        '<div class="cover" data-fallback="'+w.t.charAt(0)+'">'+tag+'<img src="https://miyeji.cn/uploads/covers/thumbs/'+w.img+'" alt="'+title+' '+D.coverAlt[lang]+'" loading="lazy"></div>'+
-        '<div class="work-body"><h2>'+title+'</h2><p>'+desc+'</p>'+
-        '<div class="work-actions"><a class="btn" href="'+w.url+'" target="_blank" rel="noopener"><span data-i="playBtn">'+D.playBtn[lang]+'</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 18 18 6m-8 0h8v8"/></svg></a>'+
-        '<a class="detail" href="https://miyeji.cn/games/'+w.page+'" target="_blank" rel="noopener" data-i="detailBtn">'+D.detailBtn[lang]+'</a></div>'+
+        '<button type="button" class="cover" data-open="'+item.idx+'" data-fallback="'+esc(w.t.charAt(0))+'" aria-label="'+esc(wt.title)+'"><img src="https://miyeji.cn/uploads/covers/thumbs/'+w.img+'" alt="'+esc(wt.title+" "+D.coverAlt[lang])+'" loading="lazy"></button>'+
+        '<div class="work-body">'+
+          '<div class="work-head"><div class="work-title-wrap">'+orderHtml+'<h2 data-open="'+item.idx+'">'+esc(wt.title)+'</h2></div>'+tagHtml+'</div>'+
+          '<div class="work-meta">'+formatMetaChips(w)+'</div>'+
+          '<p data-open="'+item.idx+'">'+esc(wt.desc)+'</p>'+
+          '<div class="work-actions">'+
+            '<a class="btn primary" href="'+w.url+'" target="_blank" rel="noopener"><span>'+esc(D.playBtn[lang])+'</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 18 18 6m-8 0h8v8"/></svg></a>'+
+            '<button type="button" class="detail-btn" data-open="'+item.idx+'">'+esc(D.previewBtn[lang])+'</button>'+
+          '</div>'+
         '</div></article>';
     }).join("");
     grid.querySelectorAll(".cover img").forEach(function(img){
       img.addEventListener("error",function(){img.style.display="none";img.parentElement.classList.add("fallback");});
     });
+    grid.querySelectorAll("[data-open]").forEach(function(el){
+      el.addEventListener("click",function(){openModal(Number(el.getAttribute("data-open")));});
+    });
   }
-  var av=document.getElementById("avatar");
-  av.addEventListener("error",function(){av.style.display="none";document.getElementById("avatarFallback").style.display="grid";});
+
+  // back to top
+  var backTop=document.getElementById("backTop");
+  function syncBackTop(){backTop.classList.toggle("show",window.scrollY>360);}
+  window.addEventListener("scroll",syncBackTop,{passive:true});
+  backTop.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});
+
+  var av=document.getElementById("avatar"),avTriedRemote=false;
+  av.addEventListener("error",function(){
+    if(!avTriedRemote){avTriedRemote=true;av.src="https://github.com/csotour.png";return;}
+    av.style.display="none";document.getElementById("avatarFallback").style.display="grid";
+  });
 
   applyLang(lang);
   showView(hashName()||"home",false);
